@@ -16,22 +16,24 @@ In units with sprinkling density ρ = 1 and with V the volume of the causal inte
 
 a = -15/(4√6), (b₀, ..., b₅) = (8, -97, 323, -538, 464, -160)/(2√6).
 
-On a plane wave e^(ip·x) it acts as multiplication by g(Z), Z = p·p. A zero of g at Z ≠ 0 off the cut Z ≤ 0 is a plane wave that grows exponentially in time. The minimal operator, with four coefficients (4/√6)(1, -9, 16, -8), has two such zeros.
+On a plane wave e^(ip·x) it acts as multiplication by g(Z), Z = p·p. A zero of g at Z ≠ 0 off the cut Z ≤ 0 gives a plane wave, with Im p timelike, that grows exponentially in time. The minimal operator, with four coefficients (4/√6)(1, -9, 16, -8), has two such zeros.
 
 ## Results
 1. **Theorem 1 (computer-assisted).** For the operator above g(Z) = -Z + o(Z) at 0 holds exactly, and g(Z) ≠ 0 for all Z ≠ 0, both sides of the cut included. On the cut |g(Z)| ≥ 0.44 min(|Z|, |a|).
 2. **Theorem 2 (proved by hand).** Operators of the family with this property exist in every dimension D ≥ 2. For a given number of coefficients they form an open set.
 3. **Theorem 3 (proved by hand).** For every such operator in four dimensions the retarded Green function is δ⁴(x)/a plus a bounded function of the proper time τ inside the future cone, which is O(τ^(-3/2)). The spectral density has integral -1, so it takes negative values.
-4. **Theorem 4 (computer-assisted; one case by hand).** With at most five coefficients there is always a zero Z ≠ 0. So six is the smallest number of layers in 3+1 dimensions.
+4. **Theorem 4 (computer-assisted; one case by hand).** With at most five layers (bₙ = 0 for all n ≥ 5) there is always a zero Z ≠ 0. So six is the smallest number of layers in 3+1 dimensions.
 
 ## Earlier work
+Aslanbeigi, Saravani and Sorkin already derived the infrared conditions, counted zeros by the argument principle, and wrote the retarded Green function of an operator without zeros as a delta function plus an integral over the imaginary part of g, without a singularity on the light cone. Theorem 3 adds the bound for all τ, the decay and the integral of the spectral density.
+
 Saravani and Aslanbeigi ([arXiv:1502.01655](https://arxiv.org/abs/1502.01655)) gave a stable operator in four dimensions in a wider class, with an extra delta function on the light cone. They also noted that without this term the spectral density cannot have one sign, and that this leads to a Hamiltonian that is not bounded from below. That obstacle remains. If you know an earlier answer to the question, please open an issue and it will be credited.
 
 ## What a reader should check
 The proofs of Theorems 2 and 3 are done by hand. Theorems 1 and 4 rest in addition on `certA.py` and `certD.py`, which use ball arithmetic. `certB.py` and `certD2.py` repeat both by other methods, in double precision with explicit error terms; some constants there are grid sums enlarged by two per cent, so these two are checks and not proofs.
 
 ## Programs
-Python 3.10 or newer, `pip install python-flint numpy scipy matplotlib`. Each program needs a few seconds on one core and ends with a line that begins with `RESULT`.
+Tested with Python 3.12: `pip install python-flint==0.9.0 numpy==2.5.4 scipy==1.18.1 matplotlib==3.11.2`. Each program needs a few seconds on one core and ends with a line that begins with `RESULT`.
 
 | Program | What it does | Control |
 |---|---|---|
