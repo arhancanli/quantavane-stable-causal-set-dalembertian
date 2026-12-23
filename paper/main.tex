@@ -1,0 +1,293 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}\newcommand{\Q}{\mathbb Q}\newcommand{\La}{\Lambda}\newcommand{\dd}{\,d}
+\newcommand{\im}{\operatorname{Im}}\newcommand{\re}{\operatorname{Re}}
+\newcommand{\T}{\mathcal T}\newcommand{\X}{\mathcal X}\newcommand{\E}{\mathcal E}\newcommand{\nn}[1]{\|#1\|}
+\emergencystretch=1.5em
+\title{A stable averaged causal set d'Alembertian\\in four dimensions}
+\author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
+\date{Preprint, version 1.0, 23 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Aslanbeigi, Saravani and Sorkin (2014) studied a family of retarded, Lorentz invariant wave operators. They are averages, over all sprinklings into Minkowski space, of discrete operators on causal sets. The authors asked whether any of these averaged operators is stable in $3+1$ dimensions. We show that some are. With six layers, $a=-\frac{15}{4\sqrt6}$ and $(b_0,\dots,b_5)=\frac1{2\sqrt6}(8,-97,323,-538,464,-160)$, the averaged operator has exactly the right infrared limit, and its symbol $g(Z)$, $Z=p\cdot p$, has no zero except $Z=0$, both sides of the cut $Z\le0$ included. So there is no growing plane wave solution. The proof is computer-assisted and uses ball arithmetic. We also prove that operators of the family with this property exist in every dimension $D\ge2$. In four dimensions the retarded Green function of every such operator is a delta function plus a bounded part that decays in proper time. Its spectral density has integral $-1$, so it takes negative values; that the density cannot have one sign was already noted by Saravani and Aslanbeigi. With at most five coefficients there is always a zero $Z\ne0$ (computer-assisted), so six layers is the smallest number in $3+1$ dimensions. Saravani and Aslanbeigi had found a stable operator of a wider class, with an extra term on the light cone.
+
+The results concern the average over sprinklings. They say nothing about the operator on a single causal set, about interacting fields or about curved space.
+\end{abstract}
+
+\section{The question and the results}\label{result}
+\subsection*{The operators}
+In causal set theory \cite{BLMS} spacetime is replaced by a locally finite partial order. A causal set that looks like $D$-dimensional Minkowski space is made by \emph{sprinkling}: points are chosen by a Poisson process of density $\rho$, and they are ordered by the causal order. For a point $x$ let $L_n(x)$ be the set of points $y$ below $x$ with exactly $n$ points strictly between. For real numbers $a,b_0,\dots,b_L$ the discrete operator
+\begin{equation}\label{disc}
+(B_\rho\Phi)(x)=\rho^{2/D}\Bigl(a\,\Phi(x)+\sum_{n=0}^{L}b_n\sum_{y\in L_n(x)}\Phi(y)\Bigr)
+\end{equation}
+acts on functions on the causal set. Operators of this kind were introduced by Sorkin \cite{S} for $D=2$ and by Benincasa and Dowker \cite{BD} for $D=4$; see \cite{DG,G} for other dimensions. The average over all sprinklings is an operator on functions on Minkowski space,
+\begin{equation}\label{box}
+\rho^{-2/D}(\Box_\rho\Phi)(x)=a\,\Phi(x)+\rho\int_{J^-(x)}\sum_{n=0}^{L}\frac{b_n}{n!}(\rho V)^ne^{-\rho V}\,\Phi(y)\dd^Dy ,
+\end{equation}
+where $V=V(x,y)$ is the volume of the causal interval between $y$ and $x$. This is the family of Aslanbeigi, Saravani and Sorkin \cite{ASS}. We always assume $a\ne0$, as they do.
+
+Put $\rho=1$ from now on. Lengths are then measured in units $\rho^{-1/D}$, and $p\cdot p$, $g$ and squares of masses in units $\rho^{2/D}$. The signature is $(-,+,\dots,+)$. A plane wave is an eigenfunction, $\Box_\rho e^{ip\cdot x}=g(Z)e^{ip\cdot x}$ with $Z=p\cdot p$. The function $g$, the \emph{symbol}, is analytic in the plane with a cut along $Z\le0$, where the real timelike momenta are. It extends continuously to both sides of the cut. For $D=4$ we have $V=\frac{\pi}{24}s^4$ with the proper time $s$, and
+\begin{equation}\label{g4}
+g(Z)=a+\frac{4\pi}{\sqrt Z}\int_0^\infty s^2K(s)\,K_1(\sqrt Z\,s)\dd s,\qquad K(s)=\sum_{n=0}^L\frac{b_n}{n!}V^ne^{-V},
+\end{equation}
+where $K_1$ is the Bessel function and $\sqrt Z$ the principal root. The operator should be the d'Alembertian at long wavelengths. This is the \emph{infrared condition}
+\begin{equation}\label{ir}g(Z)=-Z+o(Z)\qquad(Z\to0).\end{equation}
+
+\subsection*{The question}
+If $g(Z)=0$ for some $Z$ that is not on the cut, there is a complex $p$ with $p\cdot p=Z$ whose imaginary part is timelike and directed to the future. Then $e^{ip\cdot x}$ solves $\Box_\rho\Phi=0$ and grows exponentially in time. So the authors of \cite{ASS} call the operator \emph{stable} if $g(Z)\ne0$ for all $Z\ne0$. They give evidence that in two dimensions the operator with the fewest terms, the \emph{minimal} operator, is stable, and that in four dimensions it is not. In four dimensions its coefficients are $a=-\frac4{\sqrt6}$, $b=\frac4{\sqrt6}(1,-9,16,-8)$, and $g$ has a pair of complex zeros near $Z=-25.4\pm3.8i$. (Our programs prove this, and that there are no other zeros $Z\ne0$.) Section~4 of \cite{ASS} asks: ``Are any of the continuum-averaged GCB operators stable in $3+1$ dimensions?'' (GCB is their name for the operators $\Box_\rho$.) The authors had looked for one and had not found any. The review \cite{Su} of 2019 still lists the question as open.
+
+\subsection*{Results}
+We call an operator \eqref{box} \emph{zero-free} if $a\ne0$ and $g(Z)\ne0$ for all $Z\ne0$ in the \emph{closed} cut plane: off the cut, and for the limits from both sides of the cut. This is a little more than stability in the sense of \cite{ASS}, where the two sides of the cut are not needed.
+
+\begin{theorem}[an explicit operator; computer-assisted]\label{explicit}
+Let $D=4$ and
+\begin{equation}\label{coef}a=-\frac{15}{4\sqrt6},\qquad(b_0,\dots,b_5)=\frac1{2\sqrt6}\,(8,\,-97,\,323,\,-538,\,464,\,-160).\end{equation}
+Then \eqref{ir} holds exactly, and the operator is zero-free. On both sides of the cut $|g(Z)|\ge0.44\,\min(|Z|,|a|)$.
+\end{theorem}
+The corresponding operator on a causal set is
+\[(B_\rho\Phi)(x)=\frac{\sqrt\rho}{2\sqrt6}\Bigl[-\tfrac{15}2\Phi(x)+\Bigl(8\sum_{L_0}-97\sum_{L_1}+323\sum_{L_2}-538\sum_{L_3}+464\sum_{L_4}-160\sum_{L_5}\Bigr)\Phi(y)\Bigr].\]
+
+\begin{theorem}[existence in every dimension]\label{exist}
+For every $D\ge2$ there is $L_D$ such that for all $L\ge L_D$ there are zero-free operators \eqref{box} that satisfy \eqref{ir}. For given $L$ they form an open subset of the affine space of all solutions of \eqref{ir}. One can choose $b$ as an explicit constant times a vector of rational numbers.
+\end{theorem}
+
+\begin{theorem}[Green function]\label{green}
+Let $D=4$ and let $\Box_\rho$ be zero-free with \eqref{ir}. There is a continuous integrable function $r$ on $(0,\infty)$ with
+\begin{equation}\label{kl}-\frac1{g(Z)}=\frac1Z+\int_0^\infty\frac{r(m)}{Z+m}\dd m-\frac1a,\qquad\int_0^\infty r(m)\dd m=-1 .\end{equation}
+The retarded Green function is $G(x)=\frac1a\delta^4(x)+H(\tau)$ inside and on the future light cone, and $0$ elsewhere, where $\tau$ is the proper time from $0$ to $x$. The function $H$ is bounded, and $|H(\tau)|\le c\,\tau^{-3/2}$.
+\end{theorem}
+So the solution $\Phi=G*j$ with a bounded source $j$ of compact support satisfies $|\Phi|\le\sup|j|/|a|+\sup|H|\int|j|$, and it tends to $0$ at every fixed place at late times. A bounded Green function is a sharper test of stability than the absence of growing plane waves. It is proposed in Section~4 of \cite{ASS}.
+
+\begin{theorem}[five coefficients never suffice; computer-assisted]\label{five}
+Let $D=4$, $a\ne0$ and $b_n=0$ for all $n\ge5$. If \eqref{ir} holds, then $g$ has a zero $Z\ne0$ in the open cut plane. So six coefficients are necessary, and by Theorem~\ref{explicit} they are sufficient.
+\end{theorem}
+
+\begin{figure}[t]\centering\includegraphics[width=\textwidth]{figure.pdf}
+\caption{Left: the argument of $-g$ on the upper side of the cut, from $|Z|=\infty$ to $Z=0$. By Lemma~\ref{count} the number of zeros of $g$ is the total rise divided by $\pi$, minus one. Dashed: the minimal operator, which has two zeros. Solid: the operator of Theorem~\ref{explicit}, which has none. Right: the spectral density $r(m)$ of the operator of Theorem~\ref{explicit}, see Theorem~\ref{green}. It is positive for $0<m<8.8$, then its sign alternates. Its integral is $-1$. Both panels are numerical and not part of the proofs.}\label{fig}\end{figure}
+
+\subsection*{What was known}
+Saravani and Aslanbeigi \cite{SA} studied a wider class of operators, in which the kernel may contain a delta function on the light cone. In this class they give an explicit stable operator in four dimensions (their equation (11)). They show that an operator is stable if $\im g$ has one sign on the cut (their Appendix A.3). The delta function is not of the form \eqref{box}, so this did not answer the question above. They also note that without such a term $\im g$ has to change its sign, that this applies to all operators of the causal set type, and that it leads to a quantum theory with a Hamiltonian that is not bounded from below (Appendix A.2). So the negative values of $r$ in Theorem~\ref{green} are not a new discovery. We have not seen the exact value $-1$ of the integral elsewhere.
+
+Belenchia, Benincasa and Liberati \cite{BBL} studied the quantum theory of a free field with the minimal operators. In four dimensions they show that the unstable modes do not appear in the asymptotic states, and that the Hamiltonian is not positive definite. The limit $\rho\to\infty$ of the minimal operator in four dimensions, in flat and in curved spacetime, is treated in \cite{BBDo}.
+
+On 23 December 2026 the database INSPIRE listed 71 papers that cite \cite{ASS}. We read all titles and searched the text of the eleven papers closest to the question. We found no answer to it. We have not seen some doctoral theses on the subject. If you know an earlier answer, please write to the author, and it will be credited.
+
+\subsection*{What is not claimed}
+\begin{itemize}\itemsep1pt
+\item Nothing is proved about the operator \eqref{disc} on a single causal set. There the fluctuations are not averaged away, and for the coefficients \eqref{coef} a rough estimate suggests that they are larger than for the minimal operator (Section~\ref{fluct}).
+\item Nothing is proved about a quantum theory. The density $r$ takes negative values for every operator in Theorem~\ref{green}. The obstacle described in \cite{SA} remains.
+\item Interacting fields and curved spacetimes are not treated.
+\item The coefficients \eqref{coef} are one choice from an open set. We do not claim that they are preferred by physics.
+\end{itemize}
+
+\subsection*{The idea}
+Up to a constant, $g$ is a superposition of massive propagators $1/(Z+m)$ with a real density. If $-g(Z)=Z\int_0^\infty\frac{w(m)m}{Z+m}\dd m$ with $w\ge0$, then $g$ has no zero off the cut, because the imaginary part of the integral has a sign. But a kernel as in \eqref{box} is bounded on the light cone. This forces the low moments of the density to vanish, so the density cannot be positive. The way out is to put the negative part at very large masses $m\sim R$. There it changes $g$ only by $O(1/R)$. Finally, zero-freeness is an open condition, and polynomials in $V$ times $e^{-V}$ are dense in the right space of kernels. The negative part at large mass can be read as a smeared form of the light cone term in \cite{SA}. The minimal operator in four dimensions fails because four coefficients leave no freedom at all.
+
+\section{The infrared conditions in four dimensions}
+For a real polynomial $p$ of degree at most $L$ write
+\begin{equation}\label{p}p(v)=\sum_{n=0}^Lb_n\frac{(v)_n}{n!},\qquad b_n=\sum_{m=0}^n(-1)^m\binom nm\,p(-m),\end{equation}
+with $(v)_n=v(v+1)\cdots(v+n-1)$. The second formula is binomial inversion, since $(-m)_n/n!=(-1)^n\binom mn$. So $p$ and $b$ determine each other.
+
+\begin{lemma}\label{irl}Let $D=4$. The condition \eqref{ir} is equivalent to
+\begin{equation}\label{irp}p(\tfrac12)=p(1)=p(\tfrac32)=0,\qquad a=-3p'(1),\qquad p'(\tfrac32)=-\frac8{3\sqrt6}.\end{equation}
+Its solutions are
+\begin{equation}\label{pq}p(v)=-\frac{16}{3\sqrt6}\bigl(v-\tfrac12\bigr)(v-1)\bigl(v-\tfrac32\bigr)q(v),\qquad a=-\frac4{\sqrt6}\,q(1),\end{equation}
+where $q$ is any real polynomial with $q(\frac32)=1$.\end{lemma}
+\begin{proof}Let $C=\frac\pi{24}$, so $V=Cs^4$. For $\re w>0$
+\begin{equation}\label{mom}\int_0^\infty s^{w-1}K(s)\dd s=\frac14C^{-w/4}\sum_nb_n\frac{\Gamma(n+\frac w4)}{n!}=\frac14C^{-w/4}\,\Gamma(\tfrac w4)\,p(\tfrac w4).\end{equation}
+Insert $K_1(z)=\frac1z+\frac z2(\ln\frac z2+\gamma-\frac12)+\frac{z^3}{16}(\ln\frac z2+\gamma-\frac54)+O(z^5(1+|\ln z|))$ into \eqref{g4}. The terms with $Z^{-1}$, $\ln Z$ and $Z\ln Z$ vanish if and only if the moments of $s$, $s^3$ and $s^5$ vanish. These are \eqref{mom} for $w=2,4,6$, that is, $p(\frac12)=p(1)=p(\frac32)=0$. Then the constant term and the coefficient of $Z$ are
+\[a+2\pi\int_0^\infty s^3K\ln s\dd s,\qquad\frac\pi4\int_0^\infty s^5K\ln s\dd s,\]
+and they have to be $0$ and $-1$. At a zero of $p(\frac w4)$ the derivative of \eqref{mom} with respect to $w$ is $\frac1{16}C^{-w/4}\Gamma(\frac w4)p'(\frac w4)$. For $w=4$ this gives $a=-2\pi\cdot\frac{24}{16\pi}p'(1)=-3p'(1)$. For $w=6$ it gives $p'(\frac32)=-\frac{64}\pi\cdot\frac{2}{\sqrt\pi}\,C^{3/2}=-\frac{128}{24^{3/2}}=-\frac8{3\sqrt6}$. The rest is division with remainder.\end{proof}
+
+The choice $q=1$ gives the minimal operator, $b=\frac4{\sqrt6}(1,-9,16,-8)$. It is the only solution with four coefficients. The operator \eqref{coef} belongs to
+\begin{equation}\label{q}q(v)=1+\frac{v(2v-3)}{16}=1+\tfrac3{16}\bigl(v-\tfrac32\bigr)+\tfrac18\bigl(v-\tfrac32\bigr)^2,\qquad q(0)=1,\quad q(1)=\tfrac{15}{16}.\end{equation}
+The program \texttt{exact.py} confirms \eqref{irp} for \eqref{coef} in rational arithmetic. This can also be done by hand: for instance $8-97+323-538+464-160=0$ is $p(1)=0$.
+
+\section{One integral for the symbol}
+Let $C=\frac\pi{24}$, $W=Z/(4\sqrt C)$, and
+\begin{equation}\label{F}F(W)=-\frac{\sqrt6}4\,g(Z),\qquad I(t)=\Gamma(t+2)\Gamma(t)\Gamma(1-\tfrac t2)\,q(1-\tfrac t2).\end{equation}
+
+\begin{lemma}\label{mb}Let $D=4$ and assume \eqref{irp}. For $-1<c<0$ and all $W\ne0$ with $|\arg W|\le\pi$, both sides of the cut included,
+\begin{equation}\label{mbf}F(W)=-\frac1{2\pi i}\int_{\re t=c}I(t)\,W^{-t}\dd t .\end{equation}\end{lemma}
+\begin{proof}First let $Z>0$. For $\re t>1$ we have \cite[10.32.13]{DLMF}
+\[K_1(z)=\frac1{4\pi i}\,\frac z2\int\Gamma(t)\Gamma(t-1)\bigl(\tfrac z2\bigr)^{-2t}\dd t.\]
+Insert this into \eqref{g4} with $1<\re t<2$ and use \eqref{mom} with $w=4-2t$. This gives
+\[g=a+6\cdot\frac1{2\pi i}\int\Gamma(t)\Gamma(t-1)\Gamma(1-\tfrac t2)\,p(1-\tfrac t2)\,W^{-t}\dd t .\]
+By \eqref{pq} $p(1-\frac t2)=-\frac{2}{3\sqrt6}(1-t)\,t\,(t+1)\,q(1-\frac t2)$. With $(1-t)\Gamma(t-1)=-\Gamma(t)$ and $t(t+1)\Gamma(t)=\Gamma(t+2)$ the integrand becomes $\frac4{6\sqrt6}I(t)W^{-t}$. The only pole of $I$ with $-1<\re t<2$ is $t=0$, with residue $q(1)$. Moving the line of integration over it gives the term $\frac4{\sqrt6}q(1)=-a$, which cancels $a$. This proves \eqref{mbf} for $Z>0$. On the line $|I(t)|=O(|t|^ke^{-5\pi|\im t|/4})$ for some $k$, and $|W^{-t}|\le|W|^{-c}e^{\pi|\im t|}$. So the integral converges absolutely and uniformly on compact sets for $|\arg W|\le\pi$, and it is the analytic continuation.\end{proof}
+
+\noindent\textbf{Expansions.} Moving the line to the left over the poles $t=-1,-2,\dots$ gives, with $G_k=\Gamma(1+\frac k2)/(k!\,(k-2)!)$,
+\begin{equation}\label{ser}F(W)=\tfrac{\sqrt\pi}2W-\sum_{k\ge2}G_kW^k\Bigl[q_k\bigl(\psi(k+1)+\psi(k-1)-\tfrac12\psi(1+\tfrac k2)-\ln W\bigr)-\tfrac12q_k'\Bigr],\end{equation}
+where $q_k=q(1+\frac k2)$, $q'_k=q'(1+\frac k2)$ and $\psi=\Gamma'/\Gamma$. The series converges for all $W$. Moving the line to the right over $t=0,2,4$ gives
+\begin{equation}\label{large}F(W)=q(1)-12\,q(0)\,W^{-2}+1440\,q(-1)\,W^{-4}+O(|W|^{-5}).\end{equation}
+The remainder after the terms to the left of the line $\re t=c$ is at most $\La_c|W|^{-c}$ with $\La_c=\frac1{2\pi}\int|I(c+i\tau)|e^{\pi|\tau|}\dd\tau$. So $F(W)\sim\frac{\sqrt\pi}2W$ at $0$ and $F\to q(1)$ at infinity, in the whole closed cut plane. On the cut
+\begin{equation}\label{imF}\im F(-y+i0)=\pi\sum_{k\ge2}(-y)^kG_kq_k=\frac1{2\pi i}\int_{\re t=c}\sin(\pi t)\,I(t)\,y^{-t}\dd t .\end{equation}
+Since $\sin(\pi t)\Gamma(t)=\pi/\Gamma(1-t)$ vanishes at the poles of $\Gamma(1-\frac t2)$, the last integrand has no poles to the right. So $\im F(-y+i0)$ is $O(y^2)$ at $0$ and decays faster than any power of $y$.
+
+\begin{lemma}\label{count}Let $q(1)>0$ and let $F(-y+i0)\ne0$ for all $y>0$. Let $\Delta$ be the rise of a continuous choice of $\arg F(-y+i0)$ from $y=\infty$ to $y=0$. The number of zeros of $F$ in the open cut plane, with multiplicity, is $\Delta/\pi-1$.\end{lemma}
+\begin{proof}Apply the argument principle to the region between a large and a small circle, cut along the negative axis. The large circle contributes $o(1)$, because $F\to q(1)\ne0$. The upper side of the cut contributes $\Delta$. The small circle is run through clockwise and contributes $-2\pi$, because $F\sim\frac{\sqrt\pi}2W$. The lower side contributes $\Delta$, because $F(\overline W)=\overline{F(W)}$. So $2\pi N=2\Delta-2\pi$.\end{proof}
+
+\section{Proof of Theorem \ref{explicit}}\label{cert}
+The condition \eqref{ir} is \eqref{irp}, and it was checked exactly. By Lemma~\ref{count} the operator is zero-free if and only if $F$ has no zero on the upper side of the cut and $\Delta=\pi$. The program \texttt{certA.py} proves this in ball arithmetic \cite{Arb}: every number is replaced by an interval that contains it, and all rounding errors are included. It has three parts.
+
+(i) \emph{Near $0$.} From \eqref{ser} it bounds $|F/(\frac{\sqrt\pi}2W)-1|\le0.108$ for $0<|W|\le\frac1{100}$.
+(ii) \emph{Near infinity.} From \eqref{large} it bounds $|F/q(1)-1|\le0.14$ for $|W|\ge100$, with a rigorous bound of $\La_3$.
+(iii) \emph{Between.} The segment $\frac1{100}\le y\le100$ is covered by $1200$ boxes. In each box the series \eqref{ser} gives a ball that contains all values of $F(-y+i0)$. The program checks that this ball lies in the open half plane around the value at the left end of the box. So $F$ has no zero in the box, and the change of the argument over the box is the principal value of $\arg$ of the quotient of the end values.
+
+The sum gives $\Delta/\pi-1=0$ up to $10^{-20}$. In every box $|F|\ge0.44\,\min(\frac{\sqrt\pi}2y,q(1))$. By \eqref{F}, $\frac4{\sqrt6}\cdot\frac{\sqrt\pi}2y=|Z|$ and $\frac4{\sqrt6}q(1)=|a|$, so with (i) and (ii) this is the last statement of the theorem.\qed
+
+\medskip
+A second program, \texttt{certB.py}, repeats the count by another method and with other libraries. It computes \eqref{mbf} with the trapezoid rule in double precision, without the power series. It uses bounds for the quadrature error, for the change of $F$ between neighbouring points and for the two ends. Some of the constants in these bounds are themselves sums over a grid, enlarged by two per cent. So \texttt{certB.py} is a check with explicit error terms, and not a proof; the proof rests on \texttt{certA.py}. As a control both programs were run on the minimal operator. There they find the two known zeros.
+\begin{center}\small\begin{tabular}{lcc}
+&\texttt{certA.py}&\texttt{certB.py}\\\hline
+arithmetic&balls, 128 bits&double precision, error terms\\
+range of $|W|$ on the cut, number of steps&$0.01$ to $100$, $1200$&$0.01$ to $300$, $3000$\\
+zeros $Z\ne0$, operator \eqref{coef}&$0$&$0$\\
+$|F|/\min(\frac{\sqrt\pi}2y,q(1))$ in the range, operator \eqref{coef}&at least $0.44$&at least $0.39$\\
+zeros $Z\ne0$, minimal operator (control)&$2$&$2$\\
+\end{tabular}\end{center}
+A third program, \texttt{defcheck.py}, compares \eqref{g4} with \eqref{mbf} numerically at eight points on and off the cut for each of the two operators. The largest difference is below $10^{-12}$.
+
+\section{Existence in every dimension}\label{ex}
+In this section $D\ge2$ and $\nu=\frac D2-1$. The volume of the causal interval is $V=C_Ds^D$ with a constant $C_D>0$. Put $k_\nu(z)=z^{-\nu}K_\nu(z)$. By \cite[(3.8)]{ASS}
+\begin{equation}\label{TK}g(Z)=a+\T[K](Z),\qquad\T[K](Z)=2(2\pi)^\nu\int_0^\infty s^{2\nu+1}K(s)\,k_\nu(\sqrt Z\,s)\dd s .\end{equation}
+Let $\E$ be the space of all kernels $P(V)e^{-V}$ with real polynomials $P$. These are exactly the kernels in \eqref{box}. Let $\X$ be the space of real functions $K$ on $(0,\infty)$ with $\nn K=\int_0^\infty|K(s)|\,w(s)\dd s<\infty$, where $w(s)=(1+|\ln s|)(s+s^{2\nu+3})$. For a function $h$ on the closed cut plane without $0$ let $|h|_*=\sup|h(Z)|/\min(1,|Z|)$. The letter $c$ stands for constants that depend on $D$ and later on fixed test functions.
+
+\medskip\noindent\textbf{Step 1: the infrared conditions, and control of the symbol.}
+For small $z$ the function $k_\nu(z)$ is a sum of powers $z^{2j-2\nu}$ and $z^{2j}$, $j\ge0$. If $\nu$ is an integer, only the powers $z^{2j-2\nu}$ with $j<\nu$ occur, and the terms $z^{2j}$ have coefficients $d_j+e_j\ln z$ with $e_0,e_1\ne0$. If $\nu$ is not an integer, no coefficient is $0$. Let $P(z)$ be the part of this expansion up to the order of $z^2$, with $z^2\ln z$ included. For $\re z\ge0$, $z\ne0$, the function $k_\nu$ is bounded for $|z|\ge1$. So
+\begin{equation}\label{rem}|k_\nu(z)-P(z)|\le c\,|z|^2(1+\ln_+|z|),\qquad k_\nu(z)-P(z)=o(z^2)\quad(z\to0).\end{equation}
+By dominated convergence $a+\T[K]$ is, for $K\in\X$, equal to $o(Z)$ plus the contribution of $P$, which is a combination of the linearly independent functions $Z^{j-\nu}$ with $j-\nu<1$, $\ln Z$ and $Z\ln Z$ (for integer $\nu$), $1$ and $Z$. So \eqref{ir} is equivalent to finitely many equations: certain functionals
+\[\ell_i(K)=\int_0^\infty s^{2j+1}K\dd s\quad(0\le j\le\nu+1)\]
+vanish, one normalising functional $\ell_*(K)$ has a given value, and $a=A(K)$. Here $\ell_*$ and $A$ are fixed multiples of $\int s^{2\nu+3}K\ln s\dd s$ and $\int s^{2\nu+1}K\ln s\dd s$ if $\nu$ is an integer, and of $\int s^{2\nu+3}K\dd s$ and $\int s^{2\nu+1}K\dd s$ if not. All these functionals are continuous on $\X$, and they are linearly independent.
+
+\emph{Claim.} If $K\in\X$ and $a+\T[K]=o(Z)$ at $0$, then $|a+\T[K]|_*\le c\,\nn K$.
+For $|Z|\le1$ the contribution of $P$ vanishes, and by \eqref{rem}
+\[|a+\T[K]|\le c\,|Z|\int_0^\infty s^{2\nu+3}(1+\ln_+s)|K|\dd s\le c\,|Z|\,\nn K .\]
+For $|Z|\ge1$ put $z=\sqrt Z\,s$, so $|z|\ge s$. If $\nu>0$ then $|k_\nu(z)|\le c(|z|^{-2\nu}+1)\le c(s^{-2\nu}+1)$, and if $\nu=0$ then $|k_0(z)|\le c(1+|\ln s|)$. So $|\T[K]|\le c\int(s+s^{2\nu+1})(1+|\ln s|)|K|\dd s\le c\,\nn K$. Also $|a|=|A(K)|\le c\,\nn K$. This proves the claim. Moreover $\T[K](Z)\to0$ for $|Z|\to\infty$, by dominated convergence, so $g\to a$.
+
+\medskip\noindent\textbf{Step 2: density.}
+$\E$ is dense in $\X$. Indeed, let $\varphi$ be bounded with $\int\varphi\,w\,P(V)e^{-V}\dd s=0$ for all polynomials $P$. The function $\zeta\mapsto\int\varphi\,w\,e^{-V+\zeta V}\dd s$ is analytic for $\re\zeta<1$, and all its derivatives at $0$ vanish. So it is $0$. It is a Laplace transform in the variable $V$, so $\varphi=0$.
+
+Let $\ell=(\ell_i,\ell_*)$ be the vector of the functionals in Step~1. It maps the dense space $\E$ onto the whole $\R^M$. So there are $e_i\in\E$ dual to the components of $\ell$. If $K^*\in\X$ satisfies the infrared conditions, and $K'\in\E$ is close to $K^*$, then $K'+\sum_i(\ell_i(K^*)-\ell_i(K'))e_i$ is in $\E$, it is close to $K^*$, and it satisfies the conditions exactly.
+
+\medskip\noindent\textbf{Step 3: zero-freeness is open.}
+Let $K^*\in\X$, and let $g^*=a^*+\T[K^*]$ satisfy \eqref{ir}, with $a^*\ne0$ and without zeros $Z\ne0$ in the closed cut plane. Then $\delta=\inf|g^*(Z)|/\min(1,|Z|)>0$, because $g^*$ is continuous, $|g^*|/|Z|\to1$ at $0$ and $g^*\to a^*\ne0$ at infinity. If $K\in\X$ also satisfies the conditions and $c\,\nn{K-K^*}<\delta$, then $g-g^*=o(Z)$, so by Step~1 $|g-g^*|_*<\delta$. Hence $g$ has no zero $Z\ne0$ either, and its value at infinity is not $0$. In particular the zero-free operators with given $L$ form an open set.
+
+\medskip\noindent\textbf{Step 4: kernels for superpositions of propagators.}
+Let $J\ge1$ be an integer with $J\ge\nu$. Let $\sigma$ be a smooth function with compact support in $(0,\infty)$ and $\int\sigma(m)m^i\dd m=0$ for $0\le i<J$. Then
+\begin{equation}\label{Ks}K_\sigma(s)=\frac1{2(2\pi)^\nu}\int_0^\infty\sigma(m)\Bigl(\frac{\sqrt m}s\Bigr)^\nu J_{-\nu}(\sqrt m\,s)\dd m\end{equation}
+is in $\X$, and
+\begin{equation}\label{TKs}\T[K_\sigma](Z)=\int_0^\infty\frac{\sigma(m)}{Z+m}\dd m .\end{equation}
+\emph{Proof.} By the series of $J_{-\nu}$
+\[\Bigl(\frac{\sqrt m}s\Bigr)^\nu J_{-\nu}(\sqrt m\,s)=\sum_{i\ge0}\frac{(-1)^i\,2^{\nu-2i}}{i!\,\Gamma(i+1-\nu)}\,m^i\,s^{2i-2\nu}.\]
+Only integer powers of $m$ occur, so the terms with $i<J$ drop out of \eqref{Ks} and $K_\sigma=O(s^{2J-2\nu})$ is bounded near $0$. In the variable $u=\sqrt m$ the integral is $s^{-\nu}\int\phi(u)J_{-\nu}(us)\dd u$ with $\phi$ smooth and of compact support in $(0,\infty)$. The Bessel equation allows us to write $J_{-\nu}(us)$ as $s^{-2}$ times a second order operator in $u$ applied to it. Repeated integration by parts shows that $K_\sigma$ decays faster than any power. So $K_\sigma\in\X$.
+
+Let first $Z>0$ and $\alpha=\sqrt Z$. For $0\le\nu<1$ and $\beta>0$
+\[\int_0^\infty s\,K_\nu(\alpha s)J_{-\nu}(\beta s)\dd s=\Bigl(\frac\alpha\beta\Bigr)^\nu\frac1{\alpha^2+\beta^2}.\]
+This is standard: with $f_1=K_\nu(\alpha s)$ and $f_2=J_{-\nu}(\beta s)$ the Bessel equations give $(s(f_1'f_2-f_1f_2'))'=(\alpha^2+\beta^2)sf_1f_2$, and $s(f_1'f_2-f_1f_2')$ tends to $0$ at infinity and to $-(\alpha/\beta)^\nu$ at $0$. With $\beta=\sqrt m$ this gives
+\[\int_0^\infty s\,K_\nu(\alpha s)\,h_\nu(s)\dd s=Z^{\nu/2}\int_0^\infty\frac{\sigma(m)}{Z+m}\dd m,\qquad h_\nu(s)=\int_0^\infty\sigma(m)m^{\nu/2}J_{-\nu}(\sqrt m\,s)\dd m .\]
+For fixed $\sigma$ both sides are analytic in $\nu$ for $0<\re\nu<J+1$, because $h_\nu=O(s^{2J-\re\nu})$ at $0$. So the identity holds for all these $\nu$. It is \eqref{TKs} for $Z>0$. Both sides of \eqref{TKs} are analytic in the cut plane and continuous up to the cut, so it holds everywhere.
+
+\medskip\noindent\textbf{Step 5: a zero-free target.}
+Let $\omega$ be smooth, positive on $(2,3)$ and zero elsewhere, with $\int\omega=1$. Put
+\[f_0(Z)=Z\,S(Z),\qquad S(Z)=\int\frac{\omega(m)\,m}{Z+m}\dd m .\]
+$S$ has no zero in the closed cut plane. Off the real axis $\im S=-\im Z\int\omega m|Z+m|^{-2}\dd m\ne0$. For real $Z\ge-2$ we have $S>0$, and for $Z\le-3$ we have $S<0$. On the two sides of $-x\in(-3,-2)$ the imaginary part is $\mp\pi\omega(x)x\ne0$. Moreover $f_0=Z+O(Z^2)$ at $0$ and $f_0\to\mu=\int\omega m\dd m>0$ at infinity. So $\inf|f_0|/\min(1,|Z|)>0$.
+
+We have $f_0=\mu-\int\frac{\sigma_0}{Z+m}\dd m$ with $\sigma_0=\omega m^2$. Let $\mu_j=\int\sigma_0m^j\dd m$, and choose smooth functions $\varphi_j$ with support in $(1,2)$ and $\int\varphi_j(u)u^i\dd u=\delta_{ij}$ for $0\le i,j<J$. For $R\ge1$ let
+\[\sigma_R(m)=\sigma_0(m)-\sum_{j<J}\mu_jR^{-j-1}\varphi_j(m/R).\]
+Its moments of order $0,\dots,J-1$ vanish. Replacing $\sigma_0$ by $\sigma_R$ changes $f_0$ into $f_0+h_R$ with
+\[h_R(Z)=\sum_{j<J}\mu_jR^{-j-1}\,\Phi_j(Z/R),\qquad\Phi_j(\zeta)=\int\frac{\varphi_j(u)}{\zeta+u}\dd u .\]
+The functions $\Phi_j$ are bounded on the closed cut plane and analytic for $|\zeta|<1$. So $|h_R|\le c/R$ everywhere, $|h_R'(0)|\le c/R^2$, and $|h_R(Z)-h_R(0)|\le c|Z|/R^2$ for $|Z|\le1$, $R\ge2$. Hence
+\[f_R=\frac{f_0+h_R-h_R(0)}{1+h_R'(0)}\]
+satisfies $f_R=Z+O(Z^2)$ at $0$ and $|f_R-f_0|_*\le c/R$. For large $R$ it has no zero $Z\ne0$ in the closed cut plane, and its limit at infinity is not $0$. By Step~4 $-f_R=a^*+\T[K^*]$ with a constant $a^*\ne0$ and $K^*=K_{\sigma_R}/(1+h_R'(0))\in\X$. By Steps 2 and 3 there is $K\in\E$ near $K^*$ that satisfies the infrared conditions and gives a zero-free operator. If it has the coefficients $b_0,\dots,b_{L_D}$, the same operator belongs to every $L\ge L_D$.
+
+\medskip\noindent\textbf{Rational coefficients.} For $x>0$ we have $\int_0^\infty s^{Dx-1}V^ne^{-V}\dd s=\frac1DC_D^{-x}\Gamma(x)(x)_n$. The exponents in Step~1 belong to rational numbers $x=\frac{2j+2}D$. So the equations $\ell_i(K)=0$ are linear equations for $b$ with rational coefficients. The functionals $\ell_*$ and $A$ are explicit constants times rational linear forms in $b$; if $\nu$ is an integer, this uses the derivative in $x$ at a point where the moment vanishes, as in Lemma~\ref{irl}. So the solutions are $b=\lambda\beta$, where $\lambda$ is an explicit constant and $\beta$ runs through an affine space that is defined over $\Q$. Its rational points are dense, and the zero-free operators are an open set.\qed
+
+\section{The Green function and the spectral density}
+\emph{Proof of Theorem \ref{green}.} Let $f=-g$. By \eqref{ser} and \eqref{large} $f=Z+O(|Z|^2(1+|\ln Z|))$ at $0$ and $f=-a+O(Z^{-2})$ at infinity. Since $f$ has no zero $Z\ne0$ in the closed cut plane,
+\[Q(Z)=\frac1{f(Z)}-\frac1Z+\frac1a\]
+is analytic in the cut plane and continuous up to both sides of the cut except at $0$. It is $O(1+|\ln Z|)$ at $0$ and $-\frac1Z+O(Z^{-2})$ at infinity. By Cauchy's formula for a contour around the cut
+\begin{equation}\label{r}Q(Z)=\int_0^\infty\frac{r(m)}{Z+m}\dd m,\qquad r(m)=-\frac1\pi\im\frac1{f(-m+i0)}=\frac{\im f(-m+i0)}{\pi\,|f(-m+i0)|^2}.\end{equation}
+By \eqref{imF} $\im f(-m+i0)$ is $O(m^2)$ at $0$ and decays faster than any power, and $|f|\ge c\min(m,1)$. So $r$ is bounded near $0$ and decays faster than any power. Comparing the terms of order $1/Z$ at infinity gives $\int r\dd m=-1$. This is \eqref{kl}.
+
+For $m\ge0$ the retarded propagator inside and on the future light cone is
+\[\Delta_m=\frac1{2\pi}\delta(\tau^2)-\frac{\sqrt m\,J_1(\sqrt m\,\tau)}{4\pi\tau},\]
+and its symbol, that is, its eigenvalue on $e^{ip\cdot x}$, is $\frac1{Z+m}$. The symbol of $G$ has to be $\frac1g=\frac1a-\frac1Z-\int\frac{r}{Z+m}\dd m$. So put
+\begin{equation}\label{H}G=\frac1a\delta^4-\Delta_0-\int_0^\infty r(m)\,\Delta_m\dd m=\frac1a\delta^4+H,\qquad H(\tau)=\frac1{4\pi\tau}\int_0^\infty r(m)\sqrt m\,J_1(\sqrt m\,\tau)\dd m .\end{equation}
+The terms on the light cone cancel, because $1+\int r\dd m=0$. From $|J_1(x)|\le\frac x2$ we get $|H|\le\frac1{8\pi}\int|r|\,m\dd m$, and from $|J_1(x)|\le c\,x^{-1/2}$ we get $|H(\tau)|\le c\,\tau^{-3/2}\int|r|\,m^{1/4}\dd m$. Now $\Box_\rho$ and $G$ are convolutions with distributions supported in the future cone. For $\im p$ timelike and directed to the future both have a symbol, and the product of the symbols is $1$. Such a distribution is determined by its symbol, so $\Box_\rho*G=\delta^4$. Convolution is associative for distributions with support in the cone, so $G$ is the only inverse with this support, that is, the retarded Green function.
+
+Finally let $j$ be bounded with compact support. The bound of $G*j$ is clear. At a fixed place $H(\tau(x,y))\to0$ at late times for every $y$ in the support, so $G*j\to0$ by dominated convergence.\qed
+
+\medskip\noindent\textbf{What the integral means.} The massless pole in \eqref{kl} has weight $+1$. The continuum of masses has total weight $-1$. The sum is $0$, and this is the reason why $G$ has no singularity on the light cone. A positive density is excluded for every zero-free operator of the family in four dimensions. As said above, that the sign has to change was noted in \cite[Appendix A.2]{SA}, together with its consequence for the Hamiltonian. So the classical statement of Theorem~\ref{green} does not lead to a statement about a quantum theory. In two dimensions $g$ has a term of order $1/Z$ at infinity, and the argument does not apply.
+
+For the operator \eqref{coef} the density is shown in Figure~\ref{fig}. Numerically $r(0+)=0.44$, the density is positive for $0<m<8.8$ and then alternates, and the integrals of the positive and of the negative part are $3.45$ and $-4.45$, in units with $\rho=1$. Values of $H$ at $\tau=0.01$, $0.5$, $1$, $2$, $4$, $8$ are $-0.70$, $-0.63$, $0.08$, $-0.06$, $-0.006$, $-0.001$.
+
+\section{Five coefficients never suffice}\label{fivesec}
+\emph{Proof of Theorem \ref{five}.} By Lemma~\ref{irl} the solutions of \eqref{ir} with $b_n=0$ for $n\ge5$ are given by \eqref{pq} with
+\[q(v)=1+T\bigl(v-\tfrac32\bigr),\quad T\in\R,\qquad a=-\tfrac4{\sqrt6}\bigl(1-\tfrac T2\bigr).\]
+The minimal operator is $T=0$, and $a\ne0$ means $T\ne2$. By \eqref{mbf} $F_T=F_0+T\,F_1$ with fixed functions $F_0$ and $F_1$.
+
+\emph{$T>2$.} For small $W>0$ we have $F_T(W)>0$, and $F_T\to1-\frac T2<0$ at infinity. So there is a zero $W>0$.
+
+\emph{$1.996\le T<2$.} Put $u=1/W$ and $\eta=1-\frac T2$. By \eqref{large}
+\[F_T=\eta-12\,q(0)\,u^2+1440\,q(-1)\,u^4+\mathcal R,\qquad|\mathcal R|\le\La\,|u|^5\quad\text{for }|\arg W|\le\tfrac{2\pi}3 ,\]
+with a constant $\La\le1.83\cdot10^6$, which \texttt{certD.py} bounds in ball arithmetic. Here $q(0)=1-\frac{3T}2<0$ and $|q(-1)|=\frac{5T}2-1\le4$. Let $u_0=-i|u_0|$ with $|u_0|^2=\frac\eta{12|q(0)|}$. On the circle $|u-u_0|=\frac12|u_0|$
+\[\bigl|\eta-12\,q(0)\,u^2\bigr|=12|q(0)|\,|u-u_0|\,|u+u_0|\ge9\,|q(0)|\,|u_0|^2 .\]
+By Rouch\'e's theorem there is a zero inside the circle if
+\[5760\,(\tfrac32|u_0|)^4+\La\,(\tfrac32|u_0|)^5<9\,|q(0)|\,|u_0|^2 .\]
+For $T=1.996$ the two sides are $0.00109$ and $0.00150$. If $T$ increases to $2$, then $|u_0|$ decreases and $|q(0)|$ increases, so the inequality remains true. On the circle $\arg W$ is between $60^\circ$ and $120^\circ$, so the bound of $\mathcal R$ applies and the zero is in the open upper half plane.
+
+\emph{$T<1.996$.} The program \texttt{certD.py} follows one zero by a chain of discs, in ball arithmetic. A disc $|W-w|<\varrho$ is used for a whole interval of values $T$. Let $c_0,c_1,\dots$ be the Taylor coefficients of $F_T$ at $w$. If
+\begin{equation}\label{rouche}|c_0|+\sum_{j\ge2}|c_j|\varrho^j<|c_1|\varrho\end{equation}
+for all $T$ in the interval, then by Rouch\'e's theorem $F_T$ has exactly one zero in the disc for each of these $T$. The coefficients with $j\ge18$ are bounded by Cauchy's estimates on $|W-w|=\frac12|w|$. All discs lie in the open upper half plane, so the zeros are neither $Z=0$ nor on the cut. The interval $[0,1.996]$ needs $57$ discs and $[-1,0]$ needs $8$. For $T\le-1$ the program uses $-SF_0+F_1$ with $S=-1/T\in(0,1]$ and covers $[0,1]$ with $8$ discs. Neighbouring intervals share their end points, so no value of $T$ is left out. The zero moves from $W\approx-22.6+9.0i$ for $T\to-\infty$ through $W=-17.54+2.62i$ for $T=0$ to $W\approx110.5\,i$ for $T=1.996$. \qed
+
+\medskip
+For $T=2$, which is excluded because $a=0$, there is a zero as well, near $W=-74.17+25.94i$.
+
+A second program, \texttt{certD2.py}, treats the case $T<1.996$ in another way, in double precision with error terms as in \texttt{certB.py}. It is a check and not a proof. It uses one fixed closed curve in the upper half plane, around the path of the zero. On the curve $F_T\ne0$ for \emph{all} real $T<1.996$, because at each point either $\im(F_0\overline{F_1})\ne0$ or $-\re(F_0\overline{F_1})>1.996\,|F_1|^2$. So the number of zeros inside does not depend on $T$. For $T=0$ it is $1$.
+
+As a control both programs were run on the family $q=1+T(v-\frac32)+\frac18(v-\frac32)^2$. It contains the stable operator \eqref{coef}, at $T=\frac3{16}$, so the certificate must fail. It does: the zero that is followed from $T=0$ moves through the cut before $T=\frac3{16}$ is reached.
+
+\section{Fluctuations: a rough estimate}\label{fluct}
+This section is an estimate. It is not a theorem, and it treats only a part of the variance.
+
+On a single sprinkling the sum in \eqref{disc} fluctuates around its mean \eqref{box}. The variance is a double sum over points $y,y'$. We look only at the diagonal part $y=y'$, for a field that varies slowly. Write $b_n=\frac4{\sqrt6}\beta_n$. A point $y$ is in $L_n$ with probability $V^ne^{-V}/n!$, and $\int_0^\infty V^ne^{-V}/n!\dd V=1$. So the diagonal part is proportional to $\sum_n\beta_n^2$. This number is $402$ for the minimal operator and $10065$ for \eqref{coef}, that is, $25$ times larger.
+
+One can also keep the nonlocality scale fixed and sprinkle much more densely \cite{S,ASS}. Then each point has a fixed weight, proportional to $K$, and the diagonal part is proportional to
+\[\int_0^\infty\Bigl(\sum_n\frac{\beta_n}{n!}V^n\Bigr)^2e^{-2V}\dd V=\sum_{n,m}\beta_n\beta_m\binom{n+m}n2^{-n-m-1}.\]
+This is $1.25$ for the minimal operator and $0.51$ for \eqref{coef}, that is, $0.41$ times the first value. So by this measure the new operator is noisier in the first case and quieter in the second. The part of the variance that comes from correlations between different points is not computed here.
+
+\section{Open questions}
+\begin{enumerate}\itemsep1pt
+\item What does the operator \eqref{disc} with the coefficients \eqref{coef} do on a single sprinkled causal set?
+\item What is the smallest number of coefficients of a stable operator in other dimensions, for example $D=3$ and $D=5$?
+\item Which stable operator in four dimensions has the smallest fluctuations, with the correlated part included?
+\item Is the averaged operator with the coefficients \eqref{coef} stable in curved spacetimes, for example in de Sitter space?
+\end{enumerate}
+
+\section{What rests on what, and the programs}
+Theorems \ref{exist} and \ref{green}, the lemmas and the case $T>2$ of Theorem~\ref{five} are proved by hand in this paper. Theorem~\ref{explicit} rests in addition on the output of \texttt{certA.py}, and Theorem~\ref{five} on the output of \texttt{certD.py}. Both programs use ball arithmetic with the library Arb \cite{Arb} through python-flint. So one has to trust these libraries, Python and the two programs, which have about one hundred lines each. The programs \texttt{certB.py} and \texttt{certD2.py} use other methods and other libraries, but no interval arithmetic. No part of the paper is proved in a proof assistant such as Lean.
+
+The programs are in the folder \texttt{programs} of the repository of this paper. Each of them runs in a few seconds on one core and ends with a line that begins with \texttt{RESULT}. The numbers in Section~\ref{fluct} are printed by \texttt{exact.py}. Figure~\ref{fig} and the numerical values of $r$ and $H$ come from \texttt{figure.py}.
+
+\section*{Use of AI tools}
+Artificial intelligence was used for assistance in this work: in finding and writing the proofs, in the programs, in the literature search, in the internal checks and in the text. The author takes responsibility for the content. This is a preprint. It has not been peer reviewed.
+
+\begin{thebibliography}{99}\itemsep0pt
+\bibitem{ASS} S.~Aslanbeigi, M.~Saravani, R.~D.~Sorkin, Generalized causal set d'Alembertians, JHEP 06 (2014) 024, arXiv:1403.1622.
+\bibitem{BBL} A.~Belenchia, D.~M.~T.~Benincasa, S.~Liberati, Nonlocal scalar quantum field theory from causal sets, JHEP 03 (2015) 036, arXiv:1411.6513.
+\bibitem{BBDo} A.~Belenchia, D.~M.~T.~Benincasa, F.~Dowker, The continuum limit of a 4-dimensional causal set scalar d'Alembertian, Class.\ Quantum Grav.\ 33 (2016) 245018, arXiv:1510.04656.
+\bibitem{BD} D.~M.~T.~Benincasa, F.~Dowker, The scalar curvature of a causal set, Phys.\ Rev.\ Lett.\ 104 (2010) 181301, arXiv:1001.2725.
+\bibitem{BLMS} L.~Bombelli, J.~Lee, D.~Meyer, R.~D.~Sorkin, Space-time as a causal set, Phys.\ Rev.\ Lett.\ 59 (1987) 521--524.
+\bibitem{DG} F.~Dowker, L.~Glaser, Causal set d'Alembertians for various dimensions, Class.\ Quantum Grav.\ 30 (2013) 195016, arXiv:1305.2588.
+\bibitem{G} L.~Glaser, A closed form expression for the causal set d'Alembertian, Class.\ Quantum Grav.\ 31 (2014) 095007, arXiv:1311.1701.
+\bibitem{Arb} F.~Johansson, Arb: efficient arbitrary-precision midpoint-radius interval arithmetic, IEEE Trans.\ Comput.\ 66 (2017) 1281--1292, arXiv:1611.02831.
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions, \texttt{https://dlmf.nist.gov}, Chapter 10, Bessel functions.
+\bibitem{SA} M.~Saravani, S.~Aslanbeigi, Dark matter from spacetime nonlocality, Phys.\ Rev.\ D 92 (2015) 103504, arXiv:1502.01655.
+\bibitem{S} R.~D.~Sorkin, Does locality fail at intermediate length-scales?, in: D.~Oriti (ed.), Approaches to Quantum Gravity, Cambridge University Press, 2009, arXiv:gr-qc/0703099.
+\bibitem{Su} S.~Surya, The causal set approach to quantum gravity, Living Rev.\ Relativ.\ 22 (2019) 5, arXiv:1903.11544.
+\end{thebibliography}
+\end{document}

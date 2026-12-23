@@ -1,0 +1,57 @@
+name: Checks
+on:
+  push:
+    paths: ['programs/**', '.github/workflows/checks.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+# run_and_check.sh stops with an error if the program fails (pipefail) or if no line
+# of its whole output begins with the RESULT text that is given as first argument.
+jobs:
+  certificates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+        working-directory: programs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install python-flint, numpy, scipy, matplotlib
+        run: python3 -m pip install python-flint==0.9.0 numpy scipy matplotlib
+      - name: Infrared conditions, exact rational arithmetic
+        run: |
+          ./run_and_check.sh "RESULT exact all conditions hold, control fails as it must" python3 exact.py
+      - name: Definition against the integral, numerical
+        run: |
+          ./run_and_check.sh "RESULT defcheck definition and integral agree" python3 defcheck.py
+      - name: Theorem 1, program A (ball arithmetic)
+        run: |
+          ./run_and_check.sh "RESULT certA q=(3/16,1/8) zeros=0 ;" python3 certA.py 3/16 1/8
+      - name: Theorem 1, program A, control with the minimal operator
+        run: |
+          ./run_and_check.sh "RESULT certA q=(0,0) zeros=2 ;" python3 certA.py 0 0
+      - name: Theorem 1, program B (another method)
+        run: |
+          ./run_and_check.sh "RESULT certB q=(3/16,1/8) zeros=0 ;" python3 certB.py 3/16 1/8
+      - name: Theorem 1, program B, control with the minimal operator
+        run: |
+          ./run_and_check.sh "RESULT certB q=(0,0) zeros=2 ;" python3 certB.py 0 0
+      - name: Theorem 4, program D (ball arithmetic)
+        run: |
+          ./run_and_check.sh "RESULT certD zero Z != 0 for every T <= 2" python3 certD.py
+      - name: Theorem 4, program D, control that must fail
+        run: |
+          ./run_and_check.sh "RESULT certD control g2=1/8: certificate fails, as it must" python3 certD.py --g2 1/8
+      - name: Theorem 4, program D2 (another method)
+        run: |
+          ./run_and_check.sh "RESULT certD2 zero Z != 0 for every T <= 2" python3 certD2.py
+      - name: Theorem 4, program D2, control that must fail
+        run: |
+          ./run_and_check.sh "RESULT certD2 control g2=0.125: certificate fails, as it must" python3 certD2.py --g2 0.125
+      - name: Figure and spectral density, numerical
+        run: |
+          ./run_and_check.sh "RESULT figure int r dm = -1 within 0.001" python3 figure.py figure.pdf
