@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Theorem 4, program D2: five coefficients never suffice, by another method (numpy, scipy). Below one second.
+The theorem is due to Y. Umemoto; see certD.py.
 
 Usage:  certD2.py                   F_T = F_0 + T F_1, q(v) = 1 + T (v-3/2)
         certD2.py --g2 0.125        control: q(v) = 1 + T (v-3/2) + (v-3/2)^2/8. This family contains the stable

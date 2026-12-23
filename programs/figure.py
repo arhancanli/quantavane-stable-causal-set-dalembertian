@@ -21,7 +21,7 @@ H = lambda tau: np.sum(r*np.sqrt(m)*j1(np.sqrt(m)*tau)*dm)/(4*pi*tau)
 print("H(tau):", ", ".join("H(%g) = %.3f" % (x, H(x)) for x in (.01, .5, 1, 2, 4, 8)), "| (1/8 pi) int |r| m dm = %.2f" % (np.sum(np.abs(r)*m*dm)/(8*pi)))
 y = np.logspace(3, -2, 3000); rise = {}
 for name, g in (("minimal", (0, 0)), ("new", (3/16, 1/8))): a = np.unwrap(np.angle(F_on_cut(y, *g))); rise[name] = (a - 2*pi*round(a[0]/(2*pi)))/pi
-print("rise of the argument over pi: minimal %.4f, new %.4f" % (rise["minimal"][-1], rise["new"][-1]))
+print("rise of the argument over pi: minimal %.4f, operator of Theorem 1 %.4f" % (rise["minimal"][-1], rise["new"][-1]))
 out = sys.argv[1] if len(sys.argv) > 1 else "../paper/figure.pdf"
 if out != "none":
     import matplotlib; matplotlib.use("pdf"); import matplotlib.pyplot as plt

@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Theorem 4, program D: five coefficients never suffice, in ball arithmetic (python-flint). Well below two minutes.
 
+The theorem is due to Y. Umemoto (doi:10.5281/zenodo.24748879); this is a second proof by another route.
+
 Usage:  certD.py                    F_T = F_0 + T F_1, q(v) = 1 + T (v-3/2), all real T <= 2
         certD.py --g2 1/8           control: q(v) = 1 + T (v-3/2) + (v-3/2)^2/8 for 0 <= T <= 3/16. This family ends
                                     at the stable operator of Theorem 1, so the certificate must fail, and it does.

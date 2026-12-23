@@ -6,16 +6,18 @@
 \newcommand{\im}{\operatorname{Im}}\newcommand{\re}{\operatorname{Re}}
 \newcommand{\T}{\mathcal T}\newcommand{\X}{\mathcal X}\newcommand{\E}{\mathcal E}\newcommand{\nn}[1]{\|#1\|}
 \emergencystretch=1.5em
-\title{A stable averaged causal set d'Alembertian\\in four dimensions}
+\title{Stable averaged causal set d'Alembertians in every dimension,\\and a bounded Green function in four dimensions}
 \author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
-\date{Preprint, version 1.0, 23 December 2026}
+\date{Preprint, version 2.0, 23 December 2026}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Aslanbeigi, Saravani and Sorkin (2014) studied a family of retarded, Lorentz invariant wave operators. They are averages, over all sprinklings into Minkowski space, of discrete operators on causal sets. The authors asked whether any of these averaged operators is stable in $3+1$ dimensions. We show that some are. With six layers, $a=-\frac{15}{4\sqrt6}$ and $(b_0,\dots,b_5)=\frac1{2\sqrt6}(8,-97,323,-538,464,-160)$, the averaged operator has exactly the right infrared limit, and its symbol $g(Z)$, $Z=p\cdot p$, has no zero except $Z=0$, both sides of the cut $Z\le0$ included. So no plane wave $e^{ip\cdot x}$ with $\im p$ timelike and directed to the future is a solution; this is the stability criterion of these authors. The proof is computer-assisted and uses ball arithmetic. We also prove that operators of the family with this property exist in every dimension $D\ge2$. In four dimensions the retarded Green function of every such operator is a delta function plus a bounded part that decays in proper time. Its spectral density has integral $-1$, so it takes negative values; that the density cannot have one sign was already noted by Saravani and Aslanbeigi. With at most five layers, that is $b_n=0$ for $n\ge5$, there is always a zero $Z\ne0$ (computer-assisted), so six layers is the smallest number in $3+1$ dimensions. Saravani and Aslanbeigi had found a stable operator of a wider class, with an extra term on the light cone.
+Aslanbeigi, Saravani and Sorkin asked in 2014 whether their family of averaged causal set d'Alembertians contains a stable operator in $3+1$ dimensions; Kaneko (2 October 2026) found such operators numerically, and Khedayr (23 November 2026) proved that an explicit one is stable. Umemoto (2 December 2026) proved that six is the smallest number of layers of a stable operator there, and later (8 December) gave an existence proof in four dimensions that does not need a computer. Here an operator is stable if its symbol $g(Z)$, $Z=p\cdot p$, has no zero except $Z=0$; then no plane wave that grows exponentially in time is a solution. We prove by hand that the family contains stable operators in every dimension $D\ge2$. For $D=3$ and for $D\ge5$ we know no earlier proof. We also prove that in four dimensions the retarded Green function of every operator of the family whose symbol has no zero except $Z=0$, both sides of the cut $Z\le0$ included, is a delta function plus a function of the proper time $\tau$ that is bounded on the whole future cone and is $O(\tau^{-3/2})$. For his operator Khedayr had proved a bound and decay for each spatial momentum.
 
-The results concern the average over sprinklings. They say nothing about the operator on a single causal set, about interacting fields or about curved space.
+The other results are not new as statements. We give one more explicit operator with six layers, $a=-\frac{15}{4\sqrt6}$, $(b_0,\dots,b_5)=\frac1{2\sqrt6}(8,-97,323,-538,464,-160)$, and a second proof that five layers never suffice in four dimensions. Both are computer-assisted. The integral of the spectral density is $-1$; this follows from a sum rule of Cleary (13 December 2026).
+
+All results concern the average over sprinklings. They say nothing about the operator on a single causal set, about interacting fields or about curved space.
 \end{abstract}
 
 \section{The question and the results}\label{result}
@@ -38,12 +40,23 @@ where $K_1$ is the Bessel function and $\sqrt Z$ the principal root. The operato
 \begin{equation}\label{ir}g(Z)=-Z+o(Z)\qquad(Z\to0).\end{equation}
 
 \subsection*{The question}
-If $g(Z)=0$ for some $Z$ that is not on the cut, there is a complex $p$ with $p\cdot p=Z$ whose imaginary part is timelike and directed to the future. Then $e^{ip\cdot x}$ solves $\Box_\rho\Phi=0$ and grows exponentially in time. If $Z=0$, then $\im p$ is never timelike, as for the usual d'Alembertian. So the authors of \cite{ASS} take $g(Z)\ne0$ for all $Z\ne0$ as the criterion for \emph{stability}. They prove that in two dimensions the operator with the fewest terms, the \emph{minimal} operator, is stable, and they find numerically that in four dimensions it is not. In four dimensions its coefficients are $a=-\frac4{\sqrt6}$, $b=\frac4{\sqrt6}(1,-9,16,-8)$, and $g$ has exactly two zeros $Z\ne0$, near $Z=-25.4\pm3.8i$. (They found this numerically; our programs prove it.) Section~4 of \cite{ASS} asks: ``Are any of the continuum-averaged GCB operators stable in $3+1$ dimensions?'' (GCB, ``Generalized Causet Box'', is their name for the discrete operators \eqref{disc}. The continuum averages are the operators $\Box_\rho$.) The authors had looked for one and had not found any. The review \cite{Su} of 2019 still lists the question as open.
+If $g(Z)=0$ for some $Z$ that is not on the cut, there is a complex $p$ with $p\cdot p=Z$ whose imaginary part is timelike and directed to the future. Then $e^{ip\cdot x}$ solves $\Box_\rho\Phi=0$ and grows exponentially in time. If $Z=0$, then $\im p$ is never timelike, as for the usual d'Alembertian. So the authors of \cite{ASS} take $g(Z)\ne0$ for all $Z\ne0$ as the criterion for \emph{stability}. They prove that in two dimensions the operator with the fewest terms, the \emph{minimal} operator, is stable, and they find numerically that in four dimensions it is not. In four dimensions its coefficients are $a=-\frac4{\sqrt6}$, $b=\frac4{\sqrt6}(1,-9,16,-8)$, and $g$ has exactly two zeros $Z\ne0$, near $Z=-25.4\pm3.8i$. (They found this numerically; \cite{Kh} proves it, and our programs prove it again.) Section~4 of \cite{ASS} asks: ``Are any of the continuum-averaged GCB operators stable in $3+1$ dimensions?'' (GCB, ``Generalized Causet Box'', is their name for the discrete operators \eqref{disc}. The continuum averages are the operators $\Box_\rho$.) The authors had looked for one and had not found any, and the review \cite{Su} of 2019 lists the question as open. Khedayr \cite{Kh} answered it in November 2026.
+
+\subsection*{Earlier work}
+We found the papers \cite{Ka,Kh,U1,Cl,U2,Cle} on 23 December 2026, after version 1.0 of this paper was public. Version 1.0 presented the question as open and Theorems \ref{explicit} and \ref{five} as new. That was wrong. The theorems are stated below.
+
+\emph{Stable operators in four dimensions.} Kaneko \cite{Ka} (2 October 2026) found operators with six and more layers that are stable numerically, and none with five or fewer. Khedayr \cite{Kh} (23 November 2026) proved with ball arithmetic that the operator with six layers and $b_4/b_0=50.311$, $b_5/b_0=-17.7221$ is stable. His version 2 (25 November) proves the same for Kaneko's operator with six layers and for all operators in a small explicit box around each of the two. Umemoto \cite{U1} (2 December 2026) proved, also with ball arithmetic, that no operator with five layers is stable and that a certain operator with six layers is. He counts the degree of the polynomial, which is the number of layers minus one. The record \cite{Cl} (6 December 2026) contains another explicit operator with six layers and exact coefficients, and further ones with up to $15$ layers. So the existence of a stable operator with six layers and the statement of Theorem~\ref{five} are theirs. Theorem~\ref{explicit} adds one more example, with $b_4/b_0=58$ and $b_5/b_0=-20$. It is outside the two boxes of \cite{Kh}, and it lies in the band of stable operators that \cite{Kh} describes numerically. Our proof of Theorem~\ref{five} is a second proof by another route.
+
+\emph{Existence without a computer.} Theorem~7 of Umemoto \cite{U2} (8 December 2026) says for $D=4$: for every $a<0$ and every $M>0$ there is an operator \eqref{box} with \eqref{ir} and this value of $a$ whose symbol has no zero $Z\ne0$, both sides of the cut included, and whose spectral function is positive for $0<-Z\le M$. So for $D=4$ the existence in Theorem~\ref{exist} is his, and he proves more there. His proof has the same plan as ours: a target symbol without zeros that is made from a positive density, a correction at large masses, and approximation by polynomials times $e^{-V}$. For $D=2$ the minimal operator is stable \cite{ASS}. Kaneko \cite{Ka} counted the zeros of the minimal operators numerically: none for $D=3$, and one or two complex conjugate pairs for $4\le D\le7$. What Theorem~\ref{exist} adds is a proof for $D=3$ and for $D\ge5$, by one argument for all $D$.
+
+\emph{The Green function in four dimensions.} Theorem~2 of Khedayr \cite{Kh} (from version 2 on) treats his operator for each spatial momentum $k$ and all times $t$. There the retarded Green function is $\delta(t)/a$ plus the one of the ordinary wave equation plus a remainder that is at most $62.55$ for all $t$ and $k$ and tends to $0$ for $t\to\infty$. Theorem~\ref{green} is about every zero-free operator. It gives a bound in position space and a rate of decay, but no explicit constant. Neither statement contains the other. What Theorem~\ref{green} adds is the bound of $H$ for all $\tau$ and the rate $\tau^{-3/2}$.
+
+\emph{The sign of the spectral density.} Umemoto \cite{U1} proved for every $D\ge3$ that the spectral function of every operator of the family takes both signs, and for even $D\ge4$ that it changes its sign infinitely often. Cleary \cite{Cle} (13 December 2026) also has the second statement for $D=4$, and a sum rule for the integral of the spectral density from which $\int r=-1$ in \eqref{kl} follows.
 
 \subsection*{Results}
 We call an operator \eqref{box} \emph{zero-free} if $a\ne0$ and $g(Z)\ne0$ for all $Z\ne0$ in the \emph{closed} cut plane: off the cut, and for the limits from both sides of the cut. This is a little more than stability in the sense of \cite{ASS}, where the two sides of the cut are not needed.
 
-\begin{theorem}[an explicit operator; computer-assisted]\label{explicit}
+\begin{theorem}[another explicit operator; computer-assisted; that stable operators with six layers exist was proved in \cite{Kh}, and again in \cite{U1,Cl}]\label{explicit}
 Let $D=4$ and
 \begin{equation}\label{coef}a=-\frac{15}{4\sqrt6},\qquad(b_0,\dots,b_5)=\frac1{2\sqrt6}\,(8,\,-97,\,323,\,-538,\,464,\,-160).\end{equation}
 Then \eqref{ir} holds exactly, and the operator is zero-free. On both sides of the cut $|g(Z)|\ge0.44\,\min(|Z|,|a|)$.
@@ -51,32 +64,32 @@ Then \eqref{ir} holds exactly, and the operator is zero-free. On both sides of t
 The corresponding operator on a causal set is
 \[(B_\rho\Phi)(x)=\frac{\sqrt\rho}{2\sqrt6}\Bigl[-\tfrac{15}2\Phi(x)+\Bigl(8\sum_{L_0}-97\sum_{L_1}+323\sum_{L_2}-538\sum_{L_3}+464\sum_{L_4}-160\sum_{L_5}\Bigr)\Phi(y)\Bigr].\]
 
-\begin{theorem}[existence in every dimension]\label{exist}
+\begin{theorem}[existence in every dimension; for $D=2$ see \cite{ASS}, for $D=4$ see \cite{Kh,U1,U2}]\label{exist}
 For every $D\ge2$ there is $L_D$ such that for all $L\ge L_D$ there are zero-free operators \eqref{box} that satisfy \eqref{ir}. For given $L$ they form an open subset of the affine space of all solutions of \eqref{ir}. One can choose $b$ as an explicit constant times a vector of rational numbers.
 \end{theorem}
 
-\begin{theorem}[Green function]\label{green}
+\begin{theorem}[Green function; the formula behind $H$ is in \cite{ASS}, and the integral of $r$ follows from \cite{Cle}]\label{green}
 Let $D=4$ and let $\Box_\rho$ be zero-free with \eqref{ir}. There is a continuous integrable function $r$ on $(0,\infty)$ with
 \begin{equation}\label{kl}-\frac1{g(Z)}=\frac1Z+\int_0^\infty\frac{r(m)}{Z+m}\dd m-\frac1a,\qquad\int_0^\infty r(m)\dd m=-1 .\end{equation}
 The retarded Green function is $G(x)=\frac1a\delta^4(x)+H(\tau)$ inside and on the future light cone, and $0$ elsewhere, where $\tau$ is the proper time from $0$ to $x$. The function $H$ is bounded, and $|H(\tau)|\le c\,\tau^{-3/2}$.
 \end{theorem}
 So the solution $\Phi=G*j$ with a bounded source $j$ of compact support satisfies $|\Phi|\le\sup|j|/|a|+\sup|H|\int|j|$, and it tends to $0$ at every fixed place at late times. A bounded Green function is a sharper test of stability than the absence of growing plane waves. It is proposed in Section~4 of \cite{ASS}.
 
-\begin{theorem}[five layers never suffice; computer-assisted]\label{five}
+\begin{theorem}[Umemoto \cite{U1}: five layers never suffice; here a second proof, computer-assisted]\label{five}
 Let $D=4$, $a\ne0$ and $b_n=0$ for all $n\ge5$. If \eqref{ir} holds, then $g$ has a zero $Z\ne0$ in the open cut plane. So at least six layers are necessary, and by Theorem~\ref{explicit} six are sufficient.
 \end{theorem}
 
 \begin{figure}[t]\centering\includegraphics[width=\textwidth]{figure.pdf}
 \caption{Left: the argument of $-g$ on the upper side of the cut, from $|Z|=\infty$ to $Z=0$. By Lemma~\ref{count} the number of zeros of $g$ off the cut is the total rise divided by $\pi$, minus one. Dashed: the minimal operator, which has two zeros. Solid: the operator of Theorem~\ref{explicit}, which has none. Right: the spectral density $r(m)$ of the operator of Theorem~\ref{explicit}, see Theorem~\ref{green}. It is positive for $0<m<8.8$, then its sign alternates. Its integral is $-1$. Both panels are numerical and not part of the proofs.}\label{fig}\end{figure}
 
-\subsection*{What was known}
-The paper \cite{ASS} contains several things that we use or prove again. It derives the infrared conditions in every dimension (Section 3.2; Lemma~\ref{irl} is another form of them), and it counts the zeros of $g$ by the argument principle along the cut (Section 3.5), as we do in Lemma~\ref{count}. For operators without zeros $Z\ne0$ it writes the retarded Green function as a delta function with factor $\frac1a$ plus an integral over $\im g/|g|^2$ (Section 3.3, equation (3.28)). It shows that this integral has a finite limit for $y\to x$, and it states that there is no singularity on the light cone. Theorem~\ref{green} adds the bound for all $\tau$, the decay and the integral of $r$. No operator \eqref{box} in four dimensions to which this applies was known.
+\subsection*{Other things that were known}
+The paper \cite{ASS} contains several things that we use or prove again. It derives the infrared conditions in every dimension (Section 3.2; Lemma~\ref{irl} is another form of them), and it counts the zeros of $g$ by the argument principle along the cut (Section 3.5), as we do in Lemma~\ref{count}. For operators without zeros $Z\ne0$ it writes the retarded Green function as a delta function with factor $\frac1a$ plus an integral over $\im g/|g|^2$ (Section 3.3, equation (3.28)). It shows that this integral has a finite limit for $y\to x$, and it states that there is no singularity on the light cone. Theorem~\ref{green} adds the bound for all $\tau$ and the decay.
 
-Saravani and Aslanbeigi \cite{SA} studied a wider class of operators, in which the kernel may contain a delta function on the light cone. In this class they give an explicit stable operator in four dimensions (their equation (11)). In their units it has $a=-2$ and the kernel $\frac4\pi\delta(\tau^2-\epsilon)-\frac1{4\pi}e^{-\tau^2/2}(24-12\tau^2+\tau^4)$ with $\epsilon\to0+$, and $\im g$ has one sign on the cut. They show that an operator is stable if $\im g$ has one sign on the cut (their Appendix A.3). The delta function is not of the form \eqref{box}, so this did not answer the question above. They also note that without such a term $\im g$ has to change its sign, that this applies to all operators of the causal set type, and that it leads to a quantum theory with a Hamiltonian that is not bounded from below (Appendix A.2). So the negative values of $r$ in Theorem~\ref{green} are not a new discovery. We have not seen the exact value $-1$ of the integral elsewhere.
+Saravani and Aslanbeigi \cite{SA} studied a wider class of operators, in which the kernel may contain a delta function on the light cone. In this class they give an explicit stable operator in four dimensions (their equation (11)). In their units it has $a=-2$ and the kernel $\frac4\pi\delta(\tau^2-\epsilon)-\frac1{4\pi}e^{-\tau^2/2}(24-12\tau^2+\tau^4)$ with $\epsilon\to0+$, and $\im g$ has one sign on the cut. They show that an operator is stable if $\im g$ has one sign on the cut (their Appendix A.3). The delta function is not of the form \eqref{box}, so this is not an answer to the question above. They also note that without such a term $\im g$ has to change its sign, that this applies to all operators of the causal set type, and that it leads to a quantum theory with a Hamiltonian that is not bounded from below (Appendix A.2). So the negative values of $r$ in Theorem~\ref{green} were known.
 
 Belenchia, Benincasa and Liberati \cite{BBL} studied the quantum theory of a free field with the minimal operators. In four dimensions they show that the unstable modes do not appear in the asymptotic states, and that the Hamiltonian is not positive definite. The limit $\rho\to\infty$ of the minimal operator in four dimensions, in flat and in curved spacetime, is treated in \cite{BBDo}.
 
-On 23 December 2026 the database INSPIRE listed 71 papers that cite \cite{ASS}. We read all titles and searched the text of the eleven papers closest to the question. We found no answer to it. We have not seen some doctoral theses on the subject. If you know an earlier answer, please write to the author, and it will be credited.
+If you know other earlier work, please write to the author, and it will be credited.
 
 \subsection*{What is not claimed}
 \begin{itemize}\itemsep1pt
@@ -84,11 +97,11 @@ On 23 December 2026 the database INSPIRE listed 71 papers that cite \cite{ASS}. 
 \item Nothing is proved about a quantum theory. The density $r$ takes negative values for every operator in Theorem~\ref{green}. The obstacle described in \cite{SA} remains.
 \item Theorem~\ref{five} is about the first five layers. Operators with more than six layers of which at most five have a nonzero coefficient are not treated.
 \item Interacting fields and curved spacetimes are not treated.
-\item The coefficients \eqref{coef} are one choice from an open set. We do not claim that they are preferred by physics.
+\item The coefficients \eqref{coef} are one choice from an open set. We do not claim that they are preferred by physics, or that they are better than those in \cite{Ka,Kh,U1,Cl}.
 \end{itemize}
 
 \subsection*{The idea}
-Up to a constant, $g$ is a superposition of massive propagators $1/(Z+m)$ with a real density. If $-g(Z)=Z\int_0^\infty\frac{w(m)m}{Z+m}\dd m$ with $w\ge0$, then $g$ has no zero off the cut, because the imaginary part of the integral has a sign. But a kernel as in \eqref{box} is bounded on the light cone. This forces the low moments of the density to vanish, so the density cannot be positive. The way out is to put the negative part at very large masses $m\sim R$. There it changes $g$ only by $O(1/R)$. Finally, zero-freeness is an open condition, and polynomials in $V$ times $e^{-V}$ are dense in the right space of kernels. The negative part at large mass can be read as a smeared form of the light cone term in \cite{SA}. In four dimensions four coefficients leave no freedom: only the minimal operator is left, and it has zeros.
+Up to a constant, $g$ is a superposition of massive propagators $1/(Z+m)$ with a real density. If $-g(Z)=Z\int_0^\infty\frac{w(m)m}{Z+m}\dd m$ with $w\ge0$, then $g$ has no zero off the cut, because the imaginary part of the integral has a sign. But a kernel as in \eqref{box} is bounded on the light cone. This forces the low moments of the density to vanish, so the density cannot be positive. The way out is to put the negative part at very large masses $m\sim R$. There it changes $g$ only by $O(1/R)$. Finally, zero-freeness is an open condition, and polynomials in $V$ times $e^{-V}$ are dense in the right space of kernels. The negative part at large mass can be read as a smeared form of the light cone term in \cite{SA}. For $D=4$ the proof in \cite{U2} has the same plan; there the correction at large masses is a factor and not a sum. In four dimensions four coefficients leave no freedom: only the minimal operator is left, and it has zeros.
 
 \section{The infrared conditions in four dimensions}
 For a real polynomial $p$ of degree at most $L$ write
@@ -99,7 +112,7 @@ with $(v)_n=v(v+1)\cdots(v+n-1)$. The second formula is binomial inversion, sinc
 \begin{equation}\label{irp}p(\tfrac12)=p(1)=p(\tfrac32)=0,\qquad a=-3p'(1),\qquad p'(\tfrac32)=-\frac8{3\sqrt6}.\end{equation}
 Its solutions are
 \begin{equation}\label{pq}p(v)=-\frac{16}{3\sqrt6}\bigl(v-\tfrac12\bigr)(v-1)\bigl(v-\tfrac32\bigr)q(v),\qquad a=-\frac4{\sqrt6}\,q(1),\end{equation}
-where $q$ is any real polynomial with $q(\frac32)=1$.\end{lemma}
+where $q$ is any real polynomial with $q(\frac32)=1$. (The same factorisation is used in \cite{U1}.)\end{lemma}
 \begin{proof}Let $C=\frac\pi{24}$, so $V=Cs^4$. For $\re w>0$
 \begin{equation}\label{mom}\int_0^\infty s^{w-1}K(s)\dd s=\frac14C^{-w/4}\sum_nb_n\frac{\Gamma(n+\frac w4)}{n!}=\frac14C^{-w/4}\,\Gamma(\tfrac w4)\,p(\tfrac w4).\end{equation}
 Insert $K_1(z)=\frac1z+\frac z2(\ln\frac z2+\gamma-\frac12)+\frac{z^3}{16}(\ln\frac z2+\gamma-\frac54)+O(z^5(1+|\ln z|))$ into \eqref{g4}. The terms with $Z^{-1}$, $\ln Z$ and $Z\ln Z$ vanish if and only if the moments of $s$, $s^3$ and $s^5$ vanish. These are \eqref{mom} for $w=2,4,6$, that is, $p(\frac12)=p(1)=p(\frac32)=0$. Then the constant term and the coefficient of $Z$ are
@@ -214,7 +227,7 @@ satisfies $f_R=Z+O(Z^2)$ at $0$ and $|f_R-f_0|_*\le c/R$. For large $R$ it has n
 \[Q(Z)=\frac1{f(Z)}-\frac1Z+\frac1a\]
 is analytic in the cut plane and continuous up to both sides of the cut except at $0$. It is $O(1+|\ln Z|)$ at $0$ and $-\frac1Z+O(Z^{-2})$ at infinity. By Cauchy's formula for a contour around the cut
 \begin{equation}\label{r}Q(Z)=\int_0^\infty\frac{r(m)}{Z+m}\dd m,\qquad r(m)=-\frac1\pi\im\frac1{f(-m+i0)}=\frac{\im f(-m+i0)}{\pi\,|f(-m+i0)|^2}.\end{equation}
-By \eqref{imF} $\im f(-m+i0)$ is $O(m^2)$ at $0$ and decays faster than any power, and $|f|\ge c\min(m,1)$. So $r$ is bounded near $0$ and decays faster than any power. Comparing the terms of order $1/Z$ at infinity gives $\int r\dd m=-1$. This is \eqref{kl}.
+By \eqref{imF} $\im f(-m+i0)$ is $O(m^2)$ at $0$ and decays faster than any power, and $|f|\ge c\min(m,1)$. So $r$ is bounded near $0$ and decays faster than any power. Comparing the terms of order $1/Z$ at infinity gives $\int r\dd m=-1$, as in \cite[eq.~(6)]{Cle}. This is \eqref{kl}.
 
 For $m\ge0$ the retarded propagator inside and on the future light cone is
 \[\Delta_m=\frac1{2\pi}\delta(\tau^2)-\frac{\sqrt m\,J_1(\sqrt m\,\tau)}{4\pi\tau},\]
@@ -224,11 +237,13 @@ The formula for $H$ is equation (3.28) of \cite{ASS} for $D=4$. The terms on the
 
 Finally let $j$ be bounded with compact support. The bound of $G*j$ is clear. At a fixed place $H(\tau(x,y))\to0$ at late times for every $y$ in the support, so $G*j\to0$ by dominated convergence.\qed
 
-\medskip\noindent\textbf{What the integral means.} The massless pole in \eqref{kl} has weight $+1$. The continuum of masses has total weight $-1$. The sum is $0$, and this is the reason why $G$ has no singularity on the light cone. A positive density is excluded for every zero-free operator of the family in four dimensions. As said above, that the sign has to change was noted in \cite[Appendix A.2]{SA}, together with its consequence for the Hamiltonian. So the classical statement of Theorem~\ref{green} does not lead to a statement about a quantum theory. In two dimensions $g$ has a term of order $1/Z$ at infinity, and the argument does not apply.
+\medskip\noindent\textbf{What the integral means.} The massless pole in \eqref{kl} has weight $+1$. The continuum of masses has total weight $-1$. The sum is $0$, and this is the reason why $G$ has no singularity on the light cone. A positive density is excluded for every zero-free operator of the family in four dimensions. As said above, that the sign has to change was noted in \cite[Appendix A.2]{SA}, together with its consequence for the Hamiltonian, and it was proved for the whole family and every $D\ge3$ in \cite{U1}. So the classical statement of Theorem~\ref{green} does not lead to a statement about a quantum theory. In two dimensions $g$ has a term of order $1/Z$ at infinity, and the argument does not apply.
 
 For the operator \eqref{coef} the density is shown in Figure~\ref{fig}. Numerically $r(0+)=0.44$, the density is positive for $0<m<8.8$ and then alternates, and the integrals of the positive and of the negative part are $3.45$ and $-4.45$, in units with $\rho=1$. Values of $H$ at $\tau=0.01$, $0.5$, $1$, $2$, $4$, $8$ are $-0.70$, $-0.63$, $0.08$, $-0.06$, $-0.006$, $-0.001$.
 
-\section{Five layers never suffice}\label{fivesec}
+\section{Five layers never suffice: a second proof}\label{fivesec}
+The theorem is due to Umemoto \cite[Section 5 and Appendix B]{U1}. His free parameter is $\alpha=\frac12-\frac1T$ in the notation below. For $0<\alpha<\frac12$, that is $T>2$, he has the same zero as we have. For all other $\alpha$ he shows with ball arithmetic that one of four fixed rectangles contains a zero. We follow one zero through all values of $T$ instead, and near $T=2$ we use an estimate.
+
 \emph{Proof of Theorem \ref{five}.} By Lemma~\ref{irl} the solutions of \eqref{ir} with $b_n=0$ for $n\ge5$ are given by \eqref{pq} with
 \[q(v)=1+T\bigl(v-\tfrac32\bigr),\quad T\in\R,\qquad a=-\tfrac4{\sqrt6}\bigl(1-\tfrac T2\bigr).\]
 The minimal operator is $T=0$, and $a\ne0$ means $T\ne2$. By \eqref{mbf} $F_T=F_0+T\,F_1$ with fixed functions $F_0$ and $F_1$.
@@ -248,7 +263,7 @@ For $T=1.996$ the two sides are $0.00109$ and $0.00150$. If $T$ increases to $2$
 for all $T$ in the interval, then by Rouch\'e's theorem $F_T$ has exactly one zero in the disc for each of these $T$. The coefficients with $j\ge18$ are bounded by Cauchy's estimates on $|W-w|=\frac12|w|$. All discs lie in the open upper half plane, so the zeros are neither $Z=0$ nor on the cut. The interval $[0,1.996]$ needs $57$ discs and $[-1,0]$ needs $8$. For $T\le-1$ the program uses $-SF_0+F_1$ with $S=-1/T\in(0,1]$ and covers $[0,1]$ with $8$ discs. Neighbouring intervals share their end points, so no value of $T$ is left out. The zero moves from $W\approx-22.6+9.0i$ for $T\to-\infty$ through $W=-17.54+2.62i$ for $T=0$ to $W\approx110.5\,i$ for $T=1.996$. \qed
 
 \medskip
-For $T=2$, which is excluded because $a=0$, there is a zero as well, near $W=-74.17+25.94i$.
+For $T=2$, which is excluded because $a=0$, there is a zero as well, near $W=-74.17+25.94i$; the theorem in \cite{U1} includes this case.
 
 A second program, \texttt{certD2.py}, treats the case $T<1.996$ in another way, in double precision with error terms as in \texttt{certB.py}. It is a check and not a proof. It uses one fixed closed curve in the upper half plane, around the path of the zero. On the curve $F_T\ne0$ for \emph{all} real $T<1.996$, because at each point either $\im(F_0\overline{F_1})\ne0$ or $-\re(F_0\overline{F_1})>1.996\,|F_1|^2$. So the number of zeros inside does not depend on $T$. For $T=0$ it is $1$.
 
@@ -261,12 +276,12 @@ On a single sprinkling the sum in \eqref{disc} fluctuates around its mean \eqref
 
 One can also keep the nonlocality scale fixed and sprinkle much more densely \cite{S,ASS}. Then each point has a fixed weight, proportional to $K$, and the diagonal part is proportional to
 \[\int_0^\infty\Bigl(\sum_n\frac{\beta_n}{n!}V^n\Bigr)^2e^{-2V}\dd V=\sum_{n,m}\beta_n\beta_m\binom{n+m}n2^{-n-m-1}.\]
-This is $1.25$ for the minimal operator and $0.51$ for \eqref{coef}, that is, $0.41$ times the first value. So by this measure the new operator is noisier in the first case and quieter in the second. The part of the variance that comes from correlations between different points is not computed here.
+This is $1.25$ for the minimal operator and $0.51$ for \eqref{coef}, that is, $0.41$ times the first value. So by this measure the operator \eqref{coef} is noisier in the first case and quieter in the second. The part of the variance that comes from correlations between different points is not computed here. We also keep the direction fixed. Kaneko \cite{Ka} and Khedayr \cite{Kh} integrate over the directions up to a finite depth, which replaces $\dd V$ by $V^{-1/2}\dd V$, and they compare with simulations that contain the correlations. Their numbers are for other operators.
 
 \section{Open questions}
 \begin{enumerate}\itemsep1pt
-\item What does the operator \eqref{disc} with the coefficients \eqref{coef} do on a single sprinkled causal set?
-\item What is the smallest number of layers of a stable operator in other dimensions, for example $D=3$ and $D=5$?
+\item What can be proved about a stable operator of the form \eqref{disc} on a single sprinkled causal set? For the operators in \cite{Ka,Kh} there are simulations.
+\item What is the smallest number of layers of a stable operator in other dimensions? For $D=3$ the count in \cite{Ka} suggests that the minimal operator, with three layers, is stable.
 \item Which stable operator in four dimensions has the smallest fluctuations, with the correlated part included?
 \item Is the averaged operator with the coefficients \eqref{coef} stable in curved spacetimes, for example in de Sitter space?
 \end{enumerate}
@@ -285,12 +300,18 @@ Artificial intelligence was used for assistance in this work: in finding and wri
 \bibitem{BBDo} A.~Belenchia, D.~M.~T.~Benincasa, F.~Dowker, The continuum limit of a 4-dimensional causal set scalar d'Alembertian, Class.\ Quantum Grav.\ 33 (2016) 245018, arXiv:1510.04656.
 \bibitem{BD} D.~M.~T.~Benincasa, F.~Dowker, The scalar curvature of a causal set, Phys.\ Rev.\ Lett.\ 104 (2010) 181301, arXiv:1001.2725.
 \bibitem{BLMS} L.~Bombelli, J.~Lee, D.~Meyer, R.~D.~Sorkin, Space-time as a causal set, Phys.\ Rev.\ Lett.\ 59 (1987) 521--524.
+\bibitem{Cl} Claude (Anthropic) (author as given in the record), A stable choice of continuum-averaged generalized causal-set d'Alembertian in four dimensions, Zenodo, 6 December 2026, doi:10.5281/zenodo.24885634.
+\bibitem{Cle} S.~M.~Cleary, Sign structure of the Fourier transform of causal-set volume kernels, and the failure of spectral positivity for retarded volume-kernel d'Alembertians, Zenodo, 13 December 2026, doi:10.5281/zenodo.25163647.
 \bibitem{DG} F.~Dowker, L.~Glaser, Causal set d'Alembertians for various dimensions, Class.\ Quantum Grav.\ 30 (2013) 195016, arXiv:1305.2588.
 \bibitem{G} L.~Glaser, A closed form expression for the causal set d'Alembertian, Class.\ Quantum Grav.\ 31 (2014) 095007, arXiv:1311.1701.
 \bibitem{Arb} F.~Johansson, Arb: efficient arbitrary-precision midpoint-radius interval arithmetic, IEEE Trans.\ Comput.\ 66 (2017) 1281--1292, arXiv:1611.02831.
+\bibitem{Ka} S.~Kaneko, Renewal structure and critical dimension of causal set d'Alembertians, Zenodo, 2 October 2026, doi:10.5281/zenodo.23091783.
+\bibitem{Kh} A.~M.~Khedayr, A stable smeared causal-set d'Alembertian in four dimensions: a computer-assisted proof, Zenodo, 23 November 2026, doi:10.5281/zenodo.24459340. Version 2, 25 November 2026, doi:10.5281/zenodo.24530582, and version 3, 10 December 2026, doi:10.5281/zenodo.25056533, have the title: A stable smeared causal-set d'Alembertian in four dimensions: computer-assisted proofs, curvature coupling and fluctuations. Theorems are cited by their numbers in version 3.
 \bibitem{DLMF} NIST Digital Library of Mathematical Functions, \texttt{https://dlmf.nist.gov}, Chapter 10, Bessel functions.
 \bibitem{SA} M.~Saravani, S.~Aslanbeigi, Dark matter from spacetime nonlocality, Phys.\ Rev.\ D 92 (2015) 103504, arXiv:1502.01655.
 \bibitem{S} R.~D.~Sorkin, Does locality fail at intermediate length-scales?, in: D.~Oriti (ed.), Approaches to Quantum Gravity, Cambridge University Press, 2009, pp.~26--43, arXiv:gr-qc/0703099.
 \bibitem{Su} S.~Surya, The causal set approach to quantum gravity, Living Rev.\ Relativ.\ 22 (2019) 5, arXiv:1903.11544.
+\bibitem{U1} Y.~Umemoto, Why two dimensions are special for causal-set d'Alembertians: spectral functions and stability of the generalised operators, Zenodo, version 1, 2 December 2026, doi:10.5281/zenodo.24748879; version 2, 4 December 2026, doi:10.5281/zenodo.24782221.
+\bibitem{U2} Y.~Umemoto, How far can the negative spectral weight of a causal-set d'Alembertian be pushed? Sharp bounds on the first negative-spectral threshold in four dimensions, and stable constructions, Zenodo, 8 December 2026, doi:10.5281/zenodo.24972372.
 \end{thebibliography}
 \end{document}

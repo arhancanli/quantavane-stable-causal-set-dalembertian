@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Theorem 1, program A: number of zeros of g, in ball arithmetic (python-flint). About one second.
 
+That stable operators with six layers exist was proved before by A. M. Khedayr and by Y. Umemoto; see the paper.
+
 Usage:  certA.py [g1 g2] [--boxes N] [--ymax Y]      default: 3/16 1/8 (the operator of Theorem 1)
         certA.py 0 0                                  control: the minimal operator, which has two zeros
 
