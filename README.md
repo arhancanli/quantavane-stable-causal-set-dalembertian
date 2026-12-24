@@ -1,6 +1,6 @@
 # Stable averaged causal set d'Alembertians in every dimension, and a bounded Green function in four dimensions
 
-**Arhan Canli** (Quantavane). Preprint, version 2.0, 23 December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed. Not in Lean.
+**Arhan Canli** (Quantavane). Preprint, version 2.1, 24 December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed. Not in Lean.
 
 Aslanbeigi, Saravani and Sorkin ([arXiv:1403.1622](https://arxiv.org/abs/1403.1622), 2014) studied retarded, Lorentz invariant wave operators that are averages, over all sprinklings into Minkowski space, of discrete operators on causal sets. They asked whether any of these averaged operators is stable in 3+1 dimensions. **S. Kaneko found stable ones numerically (2 October 2026). A. M. Khedayr answered the question with a proof (23 November 2026). Y. Umemoto proved that six is the smallest number of layers (2 December 2026).**
 
@@ -9,6 +9,10 @@ This paper adds:
 - in four dimensions, for every operator of the family whose symbol has no zero except Z = 0 (both sides of the cut included): the retarded Green function is a delta function plus a function of the proper time τ that is bounded on the whole future cone and is O(τ^(-3/2)).
 
 It also contains one more explicit operator and a second proof of the theorem on five layers.
+
+## Version 2.1
+
+Version 2.1 (24 December 2026): wording only; no statement, proof, number or program is changed.
 
 ## Version 2.0
 We found the works listed under "Earlier work" on 23 December 2026, after version 1.0 was public. Version 1.0 presented the question as open and Theorems 1 and 4 as new. That was wrong. Version 2.0 has a new title and abstract and gives the credit in the text and in the headings of the theorems. The mathematical statements and the proofs are unchanged.
