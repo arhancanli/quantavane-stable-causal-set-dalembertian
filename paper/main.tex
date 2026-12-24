@@ -8,7 +8,7 @@
 \emergencystretch=1.5em
 \title{Stable averaged causal set d'Alembertians in every dimension,\\and a bounded Green function in four dimensions}
 \author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
-\date{Preprint, version 2.1, 24 December 2026}
+\date{Preprint, version 2.2, 24 December 2026}
 \begin{document}
 \maketitle
 
@@ -17,7 +17,7 @@ Aslanbeigi, Saravani and Sorkin asked in 2014 whether their family of averaged c
 
 The other results are not new as statements. We give one more explicit operator with six layers, $a=-\frac{15}{4\sqrt6}$, $(b_0,\dots,b_5)=\frac1{2\sqrt6}(8,-97,323,-538,464,-160)$, and a second proof that five layers never suffice in four dimensions. Both are computer-assisted. The integral of the spectral density is $-1$; this follows from a sum rule of Cleary (13 December 2026).
 
-All results concern the average over sprinklings. They say nothing about the operator on a single causal set, about interacting fields or about curved space.
+All results concern the average over sprinklings. They say nothing about the operator on a single causal set, about interacting fields or about curved space. In a later paper we prove that in globally hyperbolic curved spacetimes of dimension four the mean of every stable operator of the family diverges at simple cusps of the past light cone when the density of the sprinkling tends to infinity.
 \end{abstract}
 
 \section{The question and the results}\label{result}
@@ -96,7 +96,7 @@ If you know other earlier work, please write to the author, and it will be credi
 \item Nothing is proved about the operator \eqref{disc} on a single causal set. There the fluctuations are not averaged away, and for the coefficients \eqref{coef} a rough estimate suggests that they are larger than for the minimal operator (Section~\ref{fluct}).
 \item Nothing is proved about a quantum theory. The density $r$ takes negative values for every operator in Theorem~\ref{green}. The obstacle described in \cite{SA} remains.
 \item Theorem~\ref{five} is about the first five layers. Operators with more than six layers of which at most five have a nonzero coefficient are not treated.
-\item Interacting fields and curved spacetimes are not treated.
+\item Interacting fields and curved spacetimes are not treated here. For curved spacetimes of dimension four, where the mean is \eqref{box} with the volumes of that spacetime, \cite[Corollary~3(a)]{Ca} proves: let the operator be stable with \eqref{ir}, let every point of $\partial J^-(x)$ in the support of $\Phi$ other than $x$ be regular or a simple cusp of the light cone in the sense of \cite{Ca}, and let $\Phi\ge0$ be positive at some simple cusp. Then the mean at $x$ tends to $+\infty$ like $\rho^{3/14}$ for $\rho\to\infty$. This applies to the operator \eqref{coef} and to the other stable operators of the form \eqref{box} in four dimensions that are named above. It says nothing about regions smaller than the distance to the first caustic.
 \item The coefficients \eqref{coef} are one choice from an open set. We do not claim that they are preferred by physics, or that they are better than those in \cite{Ka,Kh,U1,Cl}.
 \end{itemize}
 
@@ -291,6 +291,9 @@ Theorems \ref{exist} and \ref{green}, the lemmas and the case $T>2$ of Theorem~\
 
 The programs are in the folder \texttt{programs} of the repository of this paper. Each of them runs in a few seconds on one core and ends with a line that begins with \texttt{RESULT}. The numbers in Section~\ref{fluct} are printed by \texttt{exact.py}. Figure~\ref{fig} and the numerical values of $r$ and $H$ come from \texttt{figure.py}.
 
+\section*{Versions}
+Version 2.2, 24 December 2026: the abstract and the list ``What is not claimed'' now name the result of \cite{Ca} on curved spacetimes. The theorems, their numbers, the proofs and the programs are unchanged. No proof here uses \cite{Ca}.
+
 \section*{Use of AI tools}
 Artificial intelligence was used for assistance in this work: in finding and writing the proofs, in the programs, in the literature search, in the internal checks and in the text. The author takes responsibility for the content. This is a preprint. It has not been peer reviewed.
 
@@ -300,6 +303,7 @@ Artificial intelligence was used for assistance in this work: in finding and wri
 \bibitem{BBDo} A.~Belenchia, D.~M.~T.~Benincasa, F.~Dowker, The continuum limit of a 4-dimensional causal set scalar d'Alembertian, Class.\ Quantum Grav.\ 33 (2016) 245018, arXiv:1510.04656.
 \bibitem{BD} D.~M.~T.~Benincasa, F.~Dowker, The scalar curvature of a causal set, Phys.\ Rev.\ Lett.\ 104 (2010) 181301, arXiv:1001.2725.
 \bibitem{BLMS} L.~Bombelli, J.~Lee, D.~Meyer, R.~D.~Sorkin, Space-time as a causal set, Phys.\ Rev.\ Lett.\ 59 (1987) 521--524.
+\bibitem{Ca} A.~Canli, Volume-kernel causal set d'Alembertians at light-cone cusps: stability in flat space or a continuum limit, not both, preprint, version 1.0, 24 December 2026.\newline \texttt{https://github.com/arhancanli/quantavane-causal-set-stability-at-cusps}
 \bibitem{Cl} Claude (Anthropic) (author as given in the record), A stable choice of continuum-averaged generalized causal-set d'Alembertian in four dimensions, Zenodo, 6 December 2026, doi:10.5281/zenodo.24885634.
 \bibitem{Cle} S.~M.~Cleary, Sign structure of the Fourier transform of causal-set volume kernels, and the failure of spectral positivity for retarded volume-kernel d'Alembertians, Zenodo, 13 December 2026, doi:10.5281/zenodo.25163647.
 \bibitem{DG} F.~Dowker, L.~Glaser, Causal set d'Alembertians for various dimensions, Class.\ Quantum Grav.\ 30 (2013) 195016, arXiv:1305.2588.
