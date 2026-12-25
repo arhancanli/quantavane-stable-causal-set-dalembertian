@@ -1,23 +1,23 @@
 \documentclass[11pt]{article}
 \usepackage[a4paper,margin=2.5cm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,graphicx}
-\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}\newtheorem{proposition}{Proposition}
 \newcommand{\R}{\mathbb R}\newcommand{\Q}{\mathbb Q}\newcommand{\La}{\Lambda}\newcommand{\dd}{\,d}
 \newcommand{\im}{\operatorname{Im}}\newcommand{\re}{\operatorname{Re}}
-\newcommand{\T}{\mathcal T}\newcommand{\X}{\mathcal X}\newcommand{\E}{\mathcal E}\newcommand{\nn}[1]{\|#1\|}
+\newcommand{\T}{\mathcal T}\newcommand{\X}{\mathcal X}\newcommand{\E}{\mathcal E}\newcommand{\Ex}{\mathbb E}\newcommand{\nn}[1]{\|#1\|}
 \emergencystretch=1.5em
 \title{Stable averaged causal set d'Alembertians in every dimension,\\and a bounded Green function in four dimensions}
 \author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
-\date{Preprint, version 2.2, 24 December 2026}
+\date{Preprint, version 2.3, 25 December 2026}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Aslanbeigi, Saravani and Sorkin asked in 2014 whether their family of averaged causal set d'Alembertians contains a stable operator in $3+1$ dimensions; Kaneko (2 October 2026) found such operators numerically, and Khedayr (23 November 2026) proved that an explicit one is stable. Umemoto (2 December 2026) proved that six is the smallest number of layers of a stable operator there, and later (8 December) gave an existence proof in four dimensions that does not need a computer. Here an operator is stable if its symbol $g(Z)$, $Z=p\cdot p$, has no zero except $Z=0$; then no plane wave that grows exponentially in time is a solution. We prove by hand that the family contains stable operators in every dimension $D\ge2$. For $D=3$ and for $D\ge5$ we know no earlier proof. We also prove that in four dimensions the retarded Green function of every operator of the family whose symbol has no zero except $Z=0$, both sides of the cut $Z\le0$ included, is a delta function plus a function of the proper time $\tau$ that is bounded on the whole future cone and is $O(\tau^{-3/2})$. For the operator treated by Khedayr, a bound and decay for each spatial momentum had been proved there.
+Aslanbeigi, Saravani and Sorkin asked in 2014 whether their family of averaged causal set d'Alembertians contains a stable operator in $3+1$ dimensions; Kaneko (2 October 2026) found such operators numerically, and Khedayr (23 November 2026) proved that an explicit one is stable. Umemoto (2 December 2026) proved that six is the smallest number of layers of a stable operator there, and later (8 December) gave an existence proof in four dimensions that does not need a computer. Here an operator is stable if its symbol $g(Z)$, $Z=p\cdot p$, has no zero except $Z=0$; then no plane wave that grows exponentially in time is a solution. We prove by hand that the family contains stable operators in every dimension $D\ge2$. For $D=3$ and for $D\ge5$ we know no earlier proof. The operator with the fewest layers is stable in three dimensions, as Belenchia, Benincasa and Liberati (2014) and Kaneko (2026) had found numerically; we prove it by hand. It is unstable in every dimension $D\ge4$. For $D=4$ and for $6\le D\le11$ this is due to Khedayr; our proof is by hand for $D\ge40$ and computer-assisted for smaller $D$. We also prove that in four dimensions the retarded Green function of every operator of the family whose symbol has no zero except $Z=0$, both sides of the cut $Z\le0$ included, is a delta function plus a function of the proper time $\tau$ that is bounded on the whole future cone and is $O(\tau^{-3/2})$. For the operator treated by Khedayr, a bound and decay for each spatial momentum had been proved there.
 
 The other results are not new as statements. We give one more explicit operator with six layers, $a=-\frac{15}{4\sqrt6}$, $(b_0,\dots,b_5)=\frac1{2\sqrt6}(8,-97,323,-538,464,-160)$, and a second proof that five layers never suffice in four dimensions. Both are computer-assisted. The integral of the spectral density is $-1$; this follows from a sum rule of Cleary (13 December 2026).
 
-All results concern the average over sprinklings. They say nothing about the operator on a single causal set, about interacting fields or about curved space. In a later paper we prove that in globally hyperbolic curved spacetimes of dimension four the mean of every stable operator of the family diverges at simple cusps of the past light cone when the density of the sprinkling tends to infinity.
+All results concern the average over sprinklings. They say nothing about the operator on a single causal set, about interacting fields or about curved space. In a later paper we prove that in globally hyperbolic curved spacetimes of dimension four the mean of every stable operator of the family diverges at simple cusps of the past light cone when the density of the sprinkling tends to infinity. This paper is a preprint. It has not been peer reviewed.
 \end{abstract}
 
 \section{The question and the results}\label{result}
@@ -43,11 +43,15 @@ where $K_1$ is the Bessel function and $\sqrt Z$ the principal root. The operato
 If $g(Z)=0$ for some $Z$ that is not on the cut, there is a complex $p$ with $p\cdot p=Z$ whose imaginary part is timelike and directed to the future. Then $e^{ip\cdot x}$ solves $\Box_\rho\Phi=0$ and grows exponentially in time. If $Z=0$, then $\im p$ is never timelike, as for the usual d'Alembertian. So the authors of \cite{ASS} take $g(Z)\ne0$ for all $Z\ne0$ as the criterion for \emph{stability}. They prove that in two dimensions the operator with the fewest terms, the \emph{minimal} operator, is stable, and they find numerically that in four dimensions it is not. In four dimensions its coefficients are $a=-\frac4{\sqrt6}$, $b=\frac4{\sqrt6}(1,-9,16,-8)$, and $g$ has exactly two zeros $Z\ne0$, near $Z=-25.4\pm3.8i$. (They found this numerically; \cite{Kh} proves it, and our programs prove it again.) Section~4 of \cite{ASS} asks: ``Are any of the continuum-averaged GCB operators stable in $3+1$ dimensions?'' (GCB, ``Generalized Causet Box'', is their name for the discrete operators \eqref{disc}. The continuum averages are the operators $\Box_\rho$.) The authors had looked for one and had not found any, and the review \cite{Su} of 2019 lists the question as open. Khedayr \cite{Kh} answered it in November 2026.
 
 \subsection*{Earlier work}
-We found the papers \cite{Ka,Kh,U1,Cl,U2,Cle} on 23 December 2026, after version 1.0 of this paper was public. Version 1.0 presented the question as open and Theorems \ref{explicit} and \ref{five} as new. That was wrong. The theorems are stated below.
+We found the papers \cite{Ka,Kh,U1,Cl,U2,Cle} on 23 December 2026, after version 1.0 of this paper was public. Version 1.0 presented the question as open and Theorems \ref{explicit} and \ref{five} as new. That was wrong. The theorems are stated below. Versions 2.0 to 2.2 contained another error of credit, which is corrected in the next paragraph.
+
+\emph{The minimal operators.} The zeros of the symbol of the minimal operator were computed numerically for $2\le D\le7$ by Belenchia, Benincasa and Liberati \cite[Table~1]{BBL} in 2014. Besides $Z=0$ they list none for $D=2$ and $D=3$, one complex conjugate pair for $D=4,5$ and two pairs for $D=6,7$. They also say what the number would be if this pattern continued for all $D$: there would be $\lfloor D/2\rfloor-1$ pairs. Kaneko \cite[Table~2]{Ka} (2 October 2026) found the same numbers for $2\le D\le7$ and the largest growth rates. Umemoto \cite[Appendix~D.2]{U1} (version 2, 4 December 2026) counted one, two and four pairs numerically for $D=4$, $6$ and $8$. Versions 2.0 to 2.2 of this paper named only Kaneko for the numbers up to $D=7$. That was wrong: they are in \cite{BBL}, twelve years earlier, and the count of Umemoto was missing as well. Khedayr \cite[Theorem~1 and Corollary~1]{Kh2} (24 December 2026) proved with ball arithmetic that for $6\le D\le11$ every operator of the family with \eqref{ir} and at most $\lfloor D/2\rfloor+4$ layers is unstable. This includes the minimal operator, which has $\lfloor D/2\rfloor+2$ layers. For $D=4$ Li Weibing \cite{LW} (27 August 2026) repeated the calculation of \cite{ASS}, counted the two zeros by the argument principle, and found numerically that they persist when a fifth layer with $-20\le b_4\le20$ is added. Khedayr also reports operators with six layers that are stable numerically for $D=5$. We found the table in \cite{BBL}, the count in \cite{U1} and the record \cite{Kh2} on 25 December 2026.
+
+Kaneko also studies the minimal operator with a fixed number $n$ of vanishing moments for real dimensions $D$. For $n\ge3$ it becomes unstable numerically at a critical dimension, and Kaneko asks whether it becomes stable again above this dimension. That question is not decided here. In Theorem~\ref{min} below $D$ is an integer, and $n=\lfloor D/2\rfloor+1$ grows with $D$.
 
 \emph{Stable operators in four dimensions.} Kaneko \cite{Ka} (2 October 2026) found operators with six and more layers that are stable numerically, and none with five or fewer. Khedayr \cite{Kh} (23 November 2026) proved with ball arithmetic that the operator with six layers and $b_4/b_0=50.311$, $b_5/b_0=-17.7221$ is stable. Version 2 of that paper (25 November) proves the same for Kaneko's operator with six layers and for all operators in a small explicit box around each of the two. Umemoto \cite{U1} (2 December 2026) proved, also with ball arithmetic, that no operator with five layers is stable and that a certain operator with six layers is. Umemoto counts the degree of the polynomial, which is the number of layers minus one. The record \cite{Cl} (6 December 2026) contains another explicit operator with six layers and exact coefficients, and further ones with up to $15$ layers. So the existence of a stable operator with six layers and the statement of Theorem~\ref{five} are theirs. Theorem~\ref{explicit} adds one more example, with $b_4/b_0=58$ and $b_5/b_0=-20$. It is outside the two boxes of \cite{Kh}, and it lies in the band of stable operators that \cite{Kh} describes numerically. Our proof of Theorem~\ref{five} is a second proof by another route.
 
-\emph{Existence without a computer.} Theorem~7 of Umemoto \cite{U2} (8 December 2026) says for $D=4$: for every $a<0$ and every $M>0$ there is an operator \eqref{box} with \eqref{ir} and this value of $a$ whose symbol has no zero $Z\ne0$, both sides of the cut included, and whose spectral function is positive for $0<-Z\le M$. So for $D=4$ the existence in Theorem~\ref{exist} is due to Umemoto, who proves more there. The proof in that paper has the same plan as ours: a target symbol without zeros that is made from a positive density, a correction at large masses, and approximation by polynomials times $e^{-V}$. For $D=2$ the minimal operator is stable \cite{ASS}. Kaneko \cite{Ka} counted the zeros of the minimal operators numerically: none for $D=3$, and one or two complex conjugate pairs for $4\le D\le7$. What Theorem~\ref{exist} adds is a proof for $D=3$ and for $D\ge5$, by one argument for all $D$.
+\emph{Existence without a computer.} Theorem~7 of Umemoto \cite{U2} (8 December 2026) says for $D=4$: for every $a<0$ and every $M>0$ there is an operator \eqref{box} with \eqref{ir} and this value of $a$ whose symbol has no zero $Z\ne0$, both sides of the cut included, and whose spectral function is positive for $0<-Z\le M$. So for $D=4$ the existence in Theorem~\ref{exist} is due to Umemoto, who proves more there. The proof in that paper has the same plan as ours: a target symbol without zeros that is made from a positive density, a correction at large masses, and approximation by polynomials times $e^{-V}$. For $D=2$ the minimal operator is stable \cite{ASS}, and for $D=3$ it was known to be stable numerically \cite{BBL,Ka}. What Theorem~\ref{exist} adds is a proof for $D=3$ and for $D\ge5$, by one argument for all $D$. Khedayr \cite{Kh2} asks whether stable operators with at least three layers more than the minimal number exist for $D\ge6$. By Theorem~\ref{exist} they do, but the theorem gives no bound for the number of layers.
 
 \emph{The Green function in four dimensions.} Theorem~2 of Khedayr \cite{Kh} (from version 2 on) treats the operator studied there for each spatial momentum $k$ and all times $t$. There the retarded Green function is $\delta(t)/a$ plus the one of the ordinary wave equation plus a remainder that is at most $62.55$ for all $t$ and $k$ and tends to $0$ for $t\to\infty$. Theorem~\ref{green} is about every zero-free operator. It gives a bound in position space and a rate of decay, but no explicit constant. Neither statement contains the other. What Theorem~\ref{green} adds is the bound of $H$ for all $\tau$ and the rate $\tau^{-3/2}$.
 
@@ -79,6 +83,19 @@ So the solution $\Phi=G*j$ with a bounded source $j$ of compact support satisfie
 Let $D=4$, $a\ne0$ and $b_n=0$ for all $n\ge5$. If \eqref{ir} holds, then $g$ has a zero $Z\ne0$ in the open cut plane. So at least six layers are necessary, and by Theorem~\ref{explicit} six are sufficient.
 \end{theorem}
 
+The \emph{minimal operator} in dimension $D$ is the operator \eqref{box} with \eqref{ir} that has the fewest layers. By Lemma~\ref{closed} it is unique and has $\lfloor D/2\rfloor+2$ layers. Its coefficients are known for every $D$ \cite{DG,G}.
+
+\begin{theorem}[$D=3$; numerically: \cite{BBL,Ka}]\label{three}
+Let $D=3$. The minimal operator has three layers, with
+\[(b_0,b_1,b_2)=b_0\,\bigl(1,-\tfrac{27}8,\tfrac94\bigr),\qquad b_0=-a=\frac2{\Gamma(5/3)}\Bigl(\frac\pi{12}\Bigr)^{2/3}.\]
+It is zero-free. So three is the smallest number of layers of a stable operator with \eqref{ir} for $D=3$.
+\end{theorem}
+
+\begin{theorem}[$D=4$: \cite{Kh}, numerically \cite{ASS}; $6\le D\le11$: \cite{Kh2}, for all operators with at most $\lfloor D/2\rfloor+4$ layers; $5\le D\le7$ numerically: \cite{BBL,Ka}; $D=6,8$ numerically: \cite{U1}; computer-assisted for $4\le D\le39$]\label{min}
+For every $D\ge4$ the symbol of the minimal operator has a zero $Z$ off the cut. So the minimal operator is stable for $D=2$ \cite{ASS} and for $D=3$, and it is unstable in all other dimensions.
+\end{theorem}
+Theorem~\ref{min} adds the cases $D=5$ and $D\ge12$ to what was proved before. For these cases and for Theorem~\ref{three} we know no earlier proof. In the other cases our programs confirm the results of Khedayr. It follows that for $D\ge4$ a stable operator with \eqref{ir} has at least $\lfloor D/2\rfloor+3$ layers. More is known for $D=4$, where the smallest number is six \cite{U1}, and for $6\le D\le11$, where it is at least $\lfloor D/2\rfloor+5$ \cite{Kh2}. The proofs are in Section~\ref{minsec}.
+
 \begin{figure}[t]\centering\includegraphics[width=\textwidth]{figure.pdf}
 \caption{Left: the argument of $-g$ on the upper side of the cut, from $|Z|=\infty$ to $Z=0$. By Lemma~\ref{count} the number of zeros of $g$ off the cut is the total rise divided by $\pi$, minus one. Dashed: the minimal operator, which has two zeros. Solid: the operator of Theorem~\ref{explicit}, which has none. Right: the spectral density $r(m)$ of the operator of Theorem~\ref{explicit}, see Theorem~\ref{green}. It is positive for $0<m<8.8$, then its sign alternates. Its integral is $-1$. Both panels are numerical and not part of the proofs.}\label{fig}\end{figure}
 
@@ -87,7 +104,7 @@ The paper \cite{ASS} contains several things that we use or prove again. It deri
 
 Saravani and Aslanbeigi \cite{SA} studied a wider class of operators, in which the kernel may contain a delta function on the light cone. In this class they give an explicit stable operator in four dimensions (their equation (11)). In their units it has $a=-2$ and the kernel $\frac4\pi\delta(\tau^2-\epsilon)-\frac1{4\pi}e^{-\tau^2/2}(24-12\tau^2+\tau^4)$ with $\epsilon\to0+$, and $\im g$ has one sign on the cut. They show that an operator is stable if $\im g$ has one sign on the cut (their Appendix A.3). The delta function is not of the form \eqref{box}, so this is not an answer to the question above. They also note that without such a term $\im g$ has to change its sign, that this applies to all operators of the causal set type, and that it leads to a quantum theory with a Hamiltonian that is not bounded from below (Appendix A.2). So the negative values of $r$ in Theorem~\ref{green} were known.
 
-Belenchia, Benincasa and Liberati \cite{BBL} studied the quantum theory of a free field with the minimal operators. In four dimensions they show that the unstable modes do not appear in the asymptotic states, and that the Hamiltonian is not positive definite. The limit $\rho\to\infty$ of the minimal operator in four dimensions, in flat and in curved spacetime, is treated in \cite{BBDo}.
+Belenchia, Benincasa and Liberati \cite{BBL}, whose table of zeros is described above, studied the quantum theory of a free field with the minimal operators. In four dimensions they show that the unstable modes do not appear in the asymptotic states, and that the Hamiltonian is not positive definite. The limit $\rho\to\infty$ of the minimal operator in four dimensions, in flat and in curved spacetime, is treated in \cite{BBDo}.
 
 If you know other earlier work, please write to the author, and it will be credited.
 
@@ -96,6 +113,7 @@ If you know other earlier work, please write to the author, and it will be credi
 \item Nothing is proved about the operator \eqref{disc} on a single causal set. There the fluctuations are not averaged away, and for the coefficients \eqref{coef} a rough estimate suggests that they are larger than for the minimal operator (Section~\ref{fluct}).
 \item Nothing is proved about a quantum theory. The density $r$ takes negative values for every operator in Theorem~\ref{green}. The obstacle described in \cite{SA} remains.
 \item Theorem~\ref{five} is about the first five layers. Operators with more than six layers of which at most five have a nonzero coefficient are not treated.
+\item For $D\ge5$ we do not determine the smallest number of layers of a stable operator. The total numbers of zeros of the minimal operators in Section~\ref{minsec} are numerical; only lower bounds are proved, with a computer.
 \item Interacting fields and curved spacetimes are not treated here. For curved spacetimes of dimension four, where the mean is \eqref{box} with the volumes of that spacetime, \cite[Corollary~3(a)]{Ca} proves: let the operator be stable with \eqref{ir}, let every point of $\partial J^-(x)$ in the support of $\Phi$ other than $x$ be regular or a simple cusp of the light cone in the sense of \cite{Ca}, and let $\Phi\ge0$ be positive at some simple cusp. Then the mean at $x$ tends to $+\infty$ like $\rho^{3/14}$ for $\rho\to\infty$. This applies to the operator \eqref{coef} and to the other stable operators of the form \eqref{box} in four dimensions that are named above. It says nothing about regions smaller than the distance to the first caustic.
 \item The coefficients \eqref{coef} are one choice from an open set. We do not claim that they are preferred by physics, or that they are better than those in \cite{Ka,Kh,U1,Cl}.
 \end{itemize}
@@ -278,21 +296,177 @@ One can also keep the nonlocality scale fixed and sprinkle much more densely \ci
 \[\int_0^\infty\Bigl(\sum_n\frac{\beta_n}{n!}V^n\Bigr)^2e^{-2V}\dd V=\sum_{n,m}\beta_n\beta_m\binom{n+m}n2^{-n-m-1}.\]
 This is $1.25$ for the minimal operator and $0.51$ for \eqref{coef}, that is, $0.41$ times the first value. So by this measure the operator \eqref{coef} is noisier in the first case and quieter in the second. The part of the variance that comes from correlations between different points is not computed here. We also keep the direction fixed. Kaneko \cite{Ka} and Khedayr \cite{Kh} integrate over the directions up to a finite depth, which replaces $\dd V$ by $V^{-1/2}\dd V$, and they compare with simulations that contain the correlations. Their numbers are for other operators.
 
+\section{The minimal operators}\label{minsec}
+We use the notation of Section~\ref{ex}. The constant in $V=C_Ds^D$ is
+\[C_D=\frac{\pi^{(D-1)/2}}{2^{D-1}D\,\Gamma(\frac{D+1}2)},\qquad C_2=\tfrac12,\quad C_3=\tfrac\pi{12},\quad C_4=\tfrac\pi{24}.\]
+Put $n=\lfloor D/2\rfloor+1$. Let $\tau$ be a random variable with $\mathrm{Prob}(\tau>s)=e^{-C_Ds^D}$ for $s>0$, so that the volume $C_D\tau^D$ is exponentially distributed with mean $1$. The letter $\Ex$ stands for the expectation.
+
+\begin{lemma}\label{closed}
+There is exactly one operator \eqref{box} with \eqref{ir} and at most $n+1$ layers. It has $n+1$ layers, and its symbol is
+\begin{equation}\label{cf}g(Z)=a\,\Ex\,\varphi(\sqrt Z\,\tau),\quad
+\begin{cases}\varphi(x)=1-(1+x)e^{-x},&a=-2/\Ex\tau^2\quad(D\text{ odd}),\\[2pt]
+\varphi(x)=1-\frac{x^2}2K_2(x),&a=-4/\Ex\tau^2\quad(D\text{ even}),\end{cases}\end{equation}
+with $\Ex\tau^2=C_D^{-2/D}\,\Gamma(1+\frac2D)$. For odd $D$ this is
+\begin{equation}\label{odd}g(Z)=a\,Z\int_0^\infty s\,e^{-\sqrt Z\,s-C_Ds^D}\dd s .\end{equation}
+\end{lemma}
+Equivalent formulas in Mellin form are in \cite[Propositions~3 and 4]{Ka} and, for every $D\ge2$, in \cite[Proposition~1]{Kh2}. For even $D\ge4$ the imaginary part of \eqref{cf} on the cut is given, up to a constant factor, in \cite[Appendix~D.1]{U1}.
+\begin{proof}
+Let $p$ be the polynomial \eqref{p}. As at the end of Section~\ref{ex}, $\int_0^\infty s^{Dv-1}K\dd s=\frac1DC_D^{-v}\Gamma(v)\,p(v)$ for $v>0$. By Step~1 there, the condition \eqref{ir} consists of $p(\frac{2j}D)=0$ for $j=1,\dots,n$, a normalisation that excludes $p=0$, and the value of $a$. So the degree of $p$ is at least $n$, and for degree $n$
+\[p(v)=b_0\prod_{j=1}^n\Bigl(1-\frac{Dv}{2j}\Bigr),\qquad K=b_0\prod_{j=1}^n\Bigl(1+\frac s{2j}\frac{d}{ds}\Bigr)e^{-V}.\]
+Indeed the second expression is a polynomial of degree $n$ in $V$ times $e^{-V}$, and by partial integration it has the moments that belong to $p$.
+
+Let $Z>0$, $z=\sqrt Z$ and $x=zs$. In \eqref{TK} we have $s^{2\nu+2}k_\nu(zs)=z^{-D}x^2\,x^\nu K_\nu(x)$. From $(x^\kappa K_\kappa)'=-x^\kappa K_{\kappa-1}$ \cite[10.29.4]{DLMF} we get for every real $\kappa$
+\[\Bigl(1-\frac x{2j}\frac d{dx}\Bigr)\bigl(x^{2j}\,x^\kappa K_\kappa(x)\bigr)=\frac1{2j}\,x^{2j+2}\,x^{\kappa-1}K_{\kappa-1}(x).\]
+We integrate by parts $n$ times with respect to $\frac{ds}s$, for $j=1,\dots,n$ in this order. In the $j$-th step $\kappa=\nu-j+1$, and the boundary term is a bounded function times $x^{2j}x^\kappa K_\kappa(x)$. It vanishes for $s\to\infty$. For $x\to0$ the second factor is $O(x^{2j})$ if $\kappa>0$, $O(x^{2j}|\ln x|)$ if $\kappa=0$, and $O(x^{2j+2\kappa})=O(x^D)$ if $\kappa<0$. So all boundary terms vanish. At the end $x^{2n+2}x^{\nu-n}K_{\nu-n}=x^D\,x^\mu K_\mu$ remains, with $\mu=n-\nu$, that is, $\mu=\frac32$ for odd $D$ and $\mu=2$ for even $D$. Hence, with $A'=\frac{2(2\pi)^\nu b_0}{2^n\,n!}$ and $A=\frac{A'}{DC_D}$,
+\[\T[K](Z)=A'\int_0^\infty s^{D-1}e^{-V}\psi(zs)\dd s=A\,\Ex\,\psi(z\tau),\qquad\psi(x)=x^\mu K_\mu(x).\]
+The function $\psi$ is bounded and continuous for $x\ge0$, and $\psi(0)>0$. For $Z\to0$ the equation $g=a+\T[K]$ gives $0=a+A\,\psi(0)$. So $g=a\,\Ex(1-\psi(z\tau)/\psi(0))$, and this is \eqref{cf}, because $x^{3/2}K_{3/2}(x)=\sqrt{\pi/2}\,(1+x)e^{-x}$ and $x^2K_2(x)\to2$. For $x\to0$ we have $\varphi(x)=\frac{x^2}2+o(x^2)$ for odd $D$ and $\varphi(x)=\frac{x^2}4+o(x^2)$ for even $D$, and $\varphi(x)/x^2$ is bounded. So $g=-Z+o(Z)$ gives the value of $a$ and with it $b_0\ne0$. Both sides of \eqref{cf} are analytic in the cut plane and continuous up to both sides of the cut, because $|\varphi(x)|\le c\,(1+|x|^{3/2})$ for $\re x\ge0$. So \eqref{cf} holds everywhere. For odd $D$ we have $\varphi'(x)=xe^{-x}$, and $\Ex\varphi(z\tau)=\int_0^\infty z\,\varphi'(zs)\,e^{-V}\dd s$ is \eqref{odd}.\end{proof}
+
+\noindent\textbf{Two consequences.} By \cite[10.32.10]{DLMF} $x^\mu K_\mu(x)=2^{\mu-1}\int_0^\infty u^{\mu-1}e^{-u-x^2/(4u)}\dd u$ for $\re x^2\ge0$, $x\neq0$. So for $\re Z\ge0$
+\begin{equation}\label{gam}g(Z)=a\,\bigl(1-\Ex\,e^{-Z\tau^2/(4\gamma)}\bigr),\end{equation}
+where $\gamma$ is independent of $\tau$ and has the density $u^{\mu-1}e^{-u}/\Gamma(\mu)$. For $\re Z\ge0$, $Z\ne0$, the expectation has modulus less than $1$ (for imaginary $Z$ because $\tau^2/\gamma$ has a density). So \emph{every zero $Z\ne0$ of the symbol of a minimal operator has $\re Z<0$.} (Kaneko's Lemma~1 in \cite{Ka} is the same statement in the limit of infinitely many vanishing moments.)
+
+Secondly, for $D=2$ we have $a=-2$, and $\frac12\tau^2$ is exponentially distributed with mean $1$. Taking the expectation over $\tau$ first in \eqref{gam} gives, first for $\re Z\ge0$ and then by continuation everywhere,
+\[g(Z)=-Z\int_0^\infty\frac{u\,e^{-u}}{u+Z/2}\dd u .\]
+The density $ue^{-u}$ is positive. So the integral is not $0$ off the cut, and on the two sides of the cut its imaginary part is $\mp\pi\frac{|Z|}2e^{-|Z|/2}\ne0$. So the minimal operator in two dimensions is zero-free. That it is stable was proved in \cite{ASS}.
+
+\subsection*{Proof of Theorem \ref{three}}
+For $D=3$ we have $n=2$ and $p(v)=b_0(1-\frac{3v}2)(1-\frac{3v}4)=b_0(1-\frac{27}8v+\frac94\cdot\frac{v(v+1)}2)$. These are the coefficients in the theorem. The constants in the proof of Lemma~\ref{closed} are $A'=\frac{\sqrt{2\pi}}4b_0$ and $A\,\psi(0)=b_0$, so $b_0=-a=2/\Ex\tau^2$.
+
+Put $w=C_3^{-1/3}\sqrt Z$. By \eqref{odd}
+\begin{equation}\label{J}g(Z)=a\,w^2J(w),\qquad J(w)=\int_0^\infty t\,e^{-wt-t^3}\dd t .\end{equation}
+The closed cut plane without $0$ is $\{\re w\ge0,\ w\ne0\}$, and the two sides of the cut are $w=\pm iy$, $y>0$. So we have to show that $J$ has no zero with $\re w\ge0$. The function $J$ is entire, $J(\overline w)=\overline{J(w)}$, and $J(0)=\frac13\Gamma(\frac23)>0$.
+
+\emph{Large $w$.} Let $k(t)=te^{-t^3}$. Then $k(0)=0$, $k'(0)=1$, $k''(0)=0$, and three partial integrations give
+\begin{equation}\label{Jinf}w^2J(w)=1+\frac1w\int_0^\infty k'''(t)\,e^{-wt}\dd t=1+O(1/|w|)\qquad\text{uniformly for }\re w\ge0 .\end{equation}
+
+\emph{(a) $\im J(iy)<0$ for $0<y\le3$.} We have $-\im J(iy)=\int_0^\infty k(t)\sin(yt)\dd t$. We use $\sin x\ge x-\frac{x^3}6+\frac{x^5}{120}-\frac{x^7}{5040}$ for $x\ge0$ and $\int_0^\infty t^{m-1}e^{-t^3}\dd t=\frac13\Gamma(\frac m3)$. With $u=y^2$ this gives
+\[-\frac3y\,\im J(iy)\ge q_3(u)=1-\frac{\Gamma(5/3)}6\,u+\frac{\Gamma(7/3)}{120}\,u^2-\frac{u^3}{2520}.\]
+The derivative $q_3'(u)=-0.15046+0.019844\,u-0.0011905\,u^2$ has the discriminant $0.000394-0.000716<0$. So $q_3$ decreases, and $q_3(9)=1-1.35412+0.80368-0.28929>0.16$.
+
+\emph{(b) $\re J(iy)<0$ for $y\ge3$.} We turn the path of integration from $t>0$ to $t=-iu$, $u>0$. The sector between them contains directions in which $e^{-t^3}$ grows, so an Airy integral remains:
+\begin{gather*}J(iy)=-M(y)+S(y),\\
+M(y)=\int_0^\infty u\,e^{-yu-iu^3}\dd u,\qquad S(y)=\int_{\infty e^{-2\pi i/3}}^{\infty}t\,e^{-t^3-iyt}\dd t .\end{gather*}
+(For $-\frac{2\pi}3\le\arg t\le-\frac\pi2$ we have $\re t^3\ge0$ and $\re(-iyt)<0$, so the end of the path can be turned from $-i\infty$ to $\infty e^{-2\pi i/3}$.) The substitution $t=3^{-1/3}e^{-i\pi/3}v$ gives, with \cite[9.5.4]{DLMF} and the formula for $\mathrm{Ai}'$ in \cite[\S9.6(i)]{DLMF},
+\[S(y)=\frac{2\pi}{3^{2/3}}\,e^{5\pi i/6}\,\mathrm{Ai}'\bigl(3^{-1/3}y\,e^{i\pi/6}\bigr)=\frac{2y}{3\sqrt3}\,K_{2/3}(\zeta)\]
+with $\zeta=\xi e^{i\pi/4}$ and $\xi=2(y/3)^{3/2}$.
+
+First, $\re M(y)>0$ for all $y>0$. With $x=u^3$ we have $\re M(y)=\int_0^\infty G(x)\cos x\dd x$, $G(x)=\frac13x^{-1/3}e^{-yx^{1/3}}$. Both factors of $G$ are positive, decreasing and convex, so $G$ is too, and $G\to0$ at infinity. Hence $\re M(y)=\int_0^\infty(-G'(x))\sin x\dd x>0$, because $-G'$ is positive and decreases to $0$.
+
+Secondly, for $\re\zeta\ge0$, $\zeta\ne0$,
+\begin{equation}\label{K23}K_{2/3}(\zeta)=\sqrt{\frac\pi{2\zeta}}\,e^{-\zeta}(1+\delta),\qquad|\delta|\le\frac7{72\,|\zeta|}.\end{equation}
+This follows from
+\begin{equation}\label{Kint}K_\kappa(\zeta)=\sqrt{\frac\pi{2\zeta}}\,\frac{e^{-\zeta}}{\Gamma(\kappa+\frac12)}\int_0^\infty e^{-u}u^{\kappa-1/2}\Bigl(1+\frac u{2\zeta}\Bigr)^{\kappa-1/2}\dd u ,\end{equation}
+which is \cite[10.32.8]{DLMF} with another variable, from $|(1+s)^{1/6}-1|\le\frac16|s|$ for $\re s\ge0$ and from $\Gamma(\frac{13}6)=\frac76\Gamma(\frac76)$.
+
+Let $3\le y\le6$. Then $\xi/\sqrt2$ lies between $\sqrt2$ and $4$, and $|\delta|\le\frac7{144}<0.05$. So
+\[\arg K_{2/3}(\zeta)=-\frac\pi8-\frac\xi{\sqrt2}+\arg(1+\delta)\]
+lies between $-4.45$ and $-1.75$, that is, inside $(-\frac{3\pi}2,-\frac\pi2)$. Hence $\re S(y)<0$ and $\re J(iy)=-\re M+\re S<0$.
+
+Let $y\ge6$. From $\cos x\ge1-\frac{x^2}2$ we get $y^2\re M(y)\ge1-2520\,y^{-6}\ge0.945$. By \eqref{K23}
+\[y^2|S(y)|\le\frac{2y^3}{3\sqrt3}\sqrt{\frac\pi{2\xi}}\;e^{-\xi/\sqrt2}\Bigl(1+\frac7{72\,\xi}\Bigr).\]
+The logarithmic derivative of $y^3\xi^{-1/2}e^{-\xi/\sqrt2}$ is $\frac1y\bigl(\frac94-\frac32\frac\xi{\sqrt2}\bigr)<0$. So the right side decreases, and at $y=6$, where $\xi=4\sqrt2$, it is less than $0.817$. Hence $\re J(iy)<0$.
+
+\emph{(c) The number of zeros.} By (a) and (b) the curve $J(iy)$, $y>0$, does not meet $[0,\infty)$. So there is no zero on the imaginary axis, and $\arg J(iy)$ has a continuous choice $\theta(y)$ in $(-2\pi,0)$. By (a) $\theta\to0$ for $y\to0$, and by \eqref{Jinf} $\theta\to-\pi$ for $y\to\infty$. Apply the argument principle to the half disc $|w|<r$, $\re w>0$. The way from $ir$ to $-ir$ along the axis contributes $-2\theta(r)\to2\pi$, and by \eqref{Jinf} the arc contributes $-2\pi+o(1)$. So $J$ has no zero with $\re w>0$.
+
+Two layers are not enough by Lemma~\ref{closed}.\qed
+
+\medskip
+Up to scaling $J$ is the derivative of a Scorer function \cite[\S9.12]{DLMF}: $J(w)=\pi\,3^{-2/3}\,\mathrm{Hi}'(-3^{-1/3}w)$. So we have shown that $\mathrm{Hi}'$ has no zero in the half plane $\re z\le0$. Gil, Segura and Temme \cite{GST} give an asymptotic expansion for the complex zeros of $\mathrm{Hi}'$ and a table of the first ten. These ten have $\re z>0$, as they must. We found no proof of the statement about the half plane there or elsewhere in the literature. The first zero in the table, $z=0.62173+4.99069\,i$, belongs to $\sqrt Z=-0.5736\pm4.6046\,i$. This is a zero of the continuation of $g$ through the cut. It describes a damped oscillation and not a growing one.
+
+The programs \texttt{minimal.py} and \texttt{minimal2.py} confirm that there is no zero for $D=3$, and find the two zeros for $D=4$ as a control. By \texttt{minimal.py} and the estimates in (b) we also have $|g(Z)|\ge0.73\,\min(|Z|,|a|)$ on both sides of the cut. This bound is computer-assisted, by one program, and nothing here depends on it.
+
+\subsection*{Proof of Theorem \ref{min}}
+Let $D\ge4$, $w=C_D^{-1/D}\sqrt Z$ and $T=C_D^{1/D}\tau$. So $T^D$ is exponentially distributed with mean $1$, and
+\[h(w)=\frac{g(Z)}a=\Ex\,\varphi(wT),\qquad\Ex\,T^s=\Gamma\bigl(1+\tfrac sD\bigr)\le1\quad(0\le s\le D).\]
+We look for a zero of $h$ with $\re w>0$. Then $Z$ is off the cut. The zero is not real, because $\varphi>0$ on $(0,\infty)$. So its complex conjugate is a second zero.
+
+\emph{The test.} Let $\re c>r>0$ and $|h''|\le M$ for $|w-c|\le r$. If
+\begin{equation}\label{test}|h(c)|+\tfrac12Mr^2<|h'(c)|\,r,\end{equation}
+then $h$ has exactly one zero with $|w-c|<r$. This is Rouch\'e's theorem for $h$ and $h'(c)(w-c)$.
+
+\emph{$4\le D\le40$, with a computer.} For $\re x\ge0$ and odd $D$ we have $|\varphi''(x)|=|1-x|e^{-\re x}$, so $|h''(w)|\le1+|w|$. For even $D$
+\[\varphi'(x)=\tfrac12x^2K_1(x),\qquad\varphi''(x)=\tfrac12\bigl(xK_1(x)-x^2K_0(x)\bigr).\]
+From \eqref{Kint} we get, with $c_0=\sqrt{\pi/2}$ and $\re x\ge0$,
+\begin{equation}\label{K01}|xK_1(x)|\le\bigl(1+c_0|x|^{1/2}\bigr)e^{-\re x},\qquad|x^2K_0(x)|\le c_0|x|^{3/2}e^{-\re x},\end{equation}
+so $|h''(w)|\le\frac12\bigl(1+c_0|w|^{1/2}+c_0|w|^{3/2}\bigr)$. The program \texttt{minimal.py} encloses $h(c)$ and $h'(c)$ in balls, from the power series of $h$, and checks \eqref{test} with $r=\frac1{1000}$ at one point $c$ for each $D$ from $4$ to $40$. The program \texttt{minimal2.py} does the same with rigorous numerical integration of $\Ex\varphi(cT)$ and $\Ex T\varphi'(cT)$. As a control both use the test for $D=3$, where it must fail and does.
+
+\emph{$D\ge40$, by hand.} Let $m=\Ex T$, $\widehat T=T/m$ and $v=\Ex(\widehat T-1)^2=\Gamma(1+\frac2D)/\Gamma(1+\frac1D)^2-1$. With $\varepsilon=\frac1D$ and $\psi=\Gamma'/\Gamma$
+\[\ln(1+v)=\int_0^\varepsilon\!\!\int_0^\varepsilon\psi'(1+s+t)\dd s\dd t\le\frac{\pi^2}{6D^2},\qquad\text{so}\quad v\le0.001029 .\]
+Put $H(u)=h(u/m)=\Ex\,\varphi(u\widehat T)$. For large $D$ this is close to $\varphi(u)$. We take $c$ near a zero of $\varphi$ and $r=0.3$. Taylor's formula of second order in $\widehat T-1$, which has mean $0$, gives
+\[|H(c)|\le|\varphi(c)|+\tfrac12|c|^2S\,v,\qquad|H'(c)|\ge|\varphi'(c)|-\tfrac12B\,v,\]
+and $|H''(u)|\le M$ for $|u-c|\le r$, where
+\begin{gather*}S=\sup_{t>0}|\varphi''(ct)|,\qquad B=\sup_{t>0}\Bigl|\frac{d^2}{dt^2}\bigl(t\varphi'(ct)\bigr)\Bigr|,\\
+M=\sup_{t>0,\,|u-c|\le r}t^2|\varphi''(ut)| .\end{gather*}
+We bound the suprema term by term with $t^qe^{-\kappa t}\le(\frac q{e\kappa})^q$.
+
+For odd $D$ let $c=2.088843+7.461489\,i$, which solves $e^c=1+c$ up to an error with $|\varphi(c)|<10^{-6}$. Then $|c|=7.74836$ and $|\varphi'(c)|=|ce^{-c}|=0.9594\dots$ For $\varphi''(ct)=(1-ct)e^{-ct}$ the supremum is taken at $t=1/\re c$, and $S=\frac{\im c}{e\,\re c}<1.3141$. From $\frac{d^2}{dt^2}(ct^2e^{-ct})=c\,(2-4ct+c^2t^2)e^{-ct}$ we get $B\le115.6$, and $M\le2.06$. So
+\[|H(c)|\le0.041,\qquad|H'(c)|\,r-\tfrac12Mr^2\ge0.177 .\]
+
+For even $D$ let $c=2.811+7.928\,i$, so $|c|<8.4116$. By \eqref{Kint} with $\kappa=2$ and Taylor's formula for $(1+s)^{3/2}$, $\re s\ge0$, with the remainder $\frac1{16}|s|^3$,
+\[K_2(c)=\sqrt{\frac\pi{2c}}\,e^{-c}\Bigl(1+\frac{15}{8c}+\frac{105}{128c^2}+\varrho\Bigr),\qquad|\varrho|\le\frac{0.308}{|c|^3}.\]
+This gives $|\varphi(c)|\le0.0016$. In the same way $|\varphi'(c)|=\frac12|c^2K_1(c)|\ge0.93$. With \eqref{K01} and
+\[\frac{d^2}{dt^2}\bigl(t\varphi'(ct)\bigr)=\frac c2\bigl((2+x^2)\,xK_1(x)-5\,x^2K_0(x)\bigr),\qquad x=ct,\]
+we get $S\le2.3$, $B\le158.8$ and $M\le1.75$. So
+\[|H(c)|\le0.0856,\qquad|H'(c)|\,r-\tfrac12Mr^2\ge0.175 .\]
+
+In both cases \eqref{test} holds for $H$. So $H$ has a zero with $|u-c|<0.3$, and $w=u/m$ is a zero of $h$ with $\re w>0$.\qed
+
+\medskip
+The hand proof covers $D\ge40$ and the programs $D\le40$. The same estimate is also sufficient for even $D\ge30$, where it gives $0.1505<0.1566$, and for odd $D\ge23$, where it gives $0.1229<0.1411$. The program \texttt{minimal\_large.py} repeats all constants in ball arithmetic.
+
+\subsection*{The numbers of zeros}
+The table shows, for $4\le D\le12$, the zero $w$ that is used in the proof, the corresponding $\sqrt Z$, whose real part is the growth rate of the plane wave with spatial momentum $0$, and the number of complex conjugate pairs of zeros. The column ``at least'' is computer-assisted: \texttt{pairs.py} encloses so many different zeros in ball arithmetic. The column ``numerically'' is a floating point count with the argument principle (\texttt{sumrule.py}).
+\begin{center}\small\begin{tabular}{rllccc}
+$D$&$w=C_D^{-1/D}\sqrt Z$&$\sqrt Z$&pairs, at least&pairs, numerically&$\lfloor D/2\rfloor-1$\\\hline
+4&$0.6244+8.3994\,i$&$0.376+5.052\,i$&1&1&1\\
+5&$0.7718+7.9719\,i$&$0.442+4.567\,i$&1&1&1\\
+6&$1.7702+8.5817\,i$&$0.972+4.712\,i$&2&2&2\\
+7&$1.3975+7.9899\,i$&$0.739+4.224\,i$&2&2&2\\
+8&$2.2378+8.5108\,i$&$1.142+4.345\,i$&4&4&3\\
+9&$1.6801+7.9261\,i$&$0.830+3.918\,i$&3&3&3\\
+10&$2.4645+8.4250\,i$&$1.182+4.041\,i$&5&6&4\\
+11&$1.8277+7.8625\,i$&$0.852+3.666\,i$&5&5&4\\
+12&$2.5885+8.3532\,i$&$1.175+3.792\,i$&6&7&5\\
+\end{tabular}\end{center}
+For $4\le D\le7$ the numbers of pairs are those of \cite[Table~1]{BBL}, and the growth rates are those of \cite[Table~2]{Ka}. For larger $D$ the zero in the table need not have the largest growth rate; for $D=12$ the zero near $w=2.727+14.983\,i$ has a larger one.
+
+The last column is the number that Belenchia, Benincasa and Liberati give for the case that the pattern of their table continues. They computed $2\le D\le7$ and did not claim more. For $D=8$, $10$, $11$ and $12$ there are more pairs than that. For $D=8$ this follows already from the four pairs that Umemoto \cite[Appendix~D.2]{U1} found numerically. The program \texttt{pairs.py} proves that there are at least four.
+
+\subsection*{A sum rule for the growth rates}
+The sum of all growth rates is an integral over the real frequencies. The tool is Jensen's formula for a half plane, which is known in control theory as Bode's integral.
+
+\begin{proposition}\label{sum}
+Let $D\ge2$, and let an operator \eqref{box} satisfy \eqref{ir}, with $a\ne0$. Then $g$ has only finitely many zeros $Z_k$ off the cut. If each of them is repeated according to its multiplicity, then
+\begin{equation}\label{jensen}\frac1\pi\int_0^\infty\ln\Bigl|\frac{g(-\omega^2+i0)}a\Bigr|\dd\omega=\sum_k\re\sqrt{Z_k}.\end{equation}
+So the operator is stable in the sense of \cite{ASS} if and only if the integral is $0$.
+\end{proposition}
+A zero $Z_k=-\omega_k^2$ belongs to the plane wave $e^{-i\omega_kt}$ with $\im\omega_k=\re\sqrt{Z_k}$. So the right side is the sum of the growth rates of all growing plane waves with spatial momentum $0$. For $\omega\to0$ the integrand tends to $-\infty$. Hence for a stable operator $|g|$ must be larger than $|a|$ somewhere on the cut.
+\begin{proof}
+Let $h(z)=g(z^2)/a$ for $\re z\ge0$, $z\ne0$. With $(s^{\nu+1}K_{\nu+1}(zs))'=-zs^{\nu+1}K_\nu(zs)$ a partial integration in \eqref{TK} gives
+\[\T[K](z^2)=2(2\pi)^\nu z^{-\nu-1}\Bigl(\ell_0(z)+\int_0^\infty s^{\nu+1}K_{\nu+1}(zs)\,K'(s)\dd s\Bigr),\]
+where $\ell_0(z)=\lim_{s\to0}s^{\nu+1}K_{\nu+1}(zs)K(s)$ is a constant times $z^{-\nu-1}$. Since $K'=O(s^{D-1})$ at $0$ and $|K_{\nu+1}(x)|\le c\,(|x|^{-1/2}+|x|^{-\nu-1})$ for $\re x\ge0$, we get $h(z)=1+O(|z|^{-3/2})$ for $|z|\to\infty$, uniformly in $\re z\ge0$. At $0$ we have $h(z)=-\frac{z^2}a(1+o(1))$. Moreover $K$ is a polynomial in $V$ times $e^{-C_Ds^D}$ with $D\ge2$. So the integral in \eqref{TK} converges for all $z$ on the Riemann surface of the logarithm, and $h$ is analytic there, in particular near every point $\pm iy$, $y>0$. Hence $h$ has only finitely many zeros with $\re z\ge0$, $z\ne0$, all of finite order. Let $z_k=\sqrt{Z_k}$ be those with $\re z>0$, and put
+\[B(z)=\prod_k\frac{z-z_k}{z+\overline{z_k}},\qquad F(z)=\ln\frac{h(z)}{B(z)},\qquad F(z)=\frac{2\sum_k\re z_k}z+O(|z|^{-3/2})\quad(|z|\to\infty).\]
+$F$ is analytic for $\re z>0$. At $0$ and at the zeros of $h$ on the imaginary axis it has only logarithmic singularities, so small half circles around these points contribute nothing in the limit. Cauchy's theorem for the half disc $|z|<R$, $\re z>0$, gives for $R\to\infty$
+\[i\int_{-\infty}^\infty F(iy)\dd y=i\pi\cdot2\sum_k\re z_k .\]
+We take the real part of the integral on the left. Since $|B(iy)|=1$ and $|h(-iy)|=|h(iy)|$, this is \eqref{jensen}. All terms on the right of \eqref{jensen} are positive, so the sum is $0$ only if there is no zero off the cut.\end{proof}
+In double precision the two sides of \eqref{jensen} agree for the minimal operators with $3\le D\le9$ and with $D=11$ (\texttt{sumrule.py}). In units with $C_D=1$ they differ by at most $0.0004$. For $D=3$ both are $0$, and for $D=4$ both are $0.751$ in units with $\rho=1$.
+
 \section{Open questions}
 \begin{enumerate}\itemsep1pt
 \item What can be proved about a stable operator of the form \eqref{disc} on a single sprinkled causal set? For the operators in \cite{Ka,Kh} there are simulations.
-\item What is the smallest number of layers of a stable operator in other dimensions? For $D=3$ the count in \cite{Ka} suggests that the minimal operator, with three layers, is stable.
+\item What is the smallest number of layers of a stable operator in dimension $D\ge5$? It is three for $D=2$ \cite{ASS} and for $D=3$, and six for $D=4$ \cite{U1}. It is at least $\lfloor D/2\rfloor+5$ for $6\le D\le11$ \cite{Kh2}, and by Theorem~\ref{min} at least $\lfloor D/2\rfloor+3$ for $D=5$ and $D\ge12$. For $D=5$ there are operators with six layers that are stable numerically \cite{Kh2}.
 \item Which stable operator in four dimensions has the smallest fluctuations, with the correlated part included?
 \item Is the averaged operator with the coefficients \eqref{coef} stable in curved spacetimes, for example in de Sitter space?
+\item Does the minimal operator with a fixed number of vanishing moments become stable again at some real dimension above its critical dimension? (Asked by Kaneko \cite{Ka}.)
 \end{enumerate}
 
 \section{What rests on what, and the programs}
-Theorems \ref{exist} and \ref{green}, the lemmas and the case $T>2$ of Theorem~\ref{five} are proved by hand in this paper. Theorem~\ref{explicit} rests in addition on the output of \texttt{certA.py}, and Theorem~\ref{five} on the output of \texttt{certD.py}. Both programs use ball arithmetic with the library Arb \cite{Arb} through python-flint. So one has to trust these libraries, Python and the two programs, which have about one hundred lines each. The programs \texttt{certB.py} and \texttt{certD2.py} use other methods and other libraries, but no interval arithmetic. No part of the paper is proved in a proof assistant such as Lean.
+Theorems \ref{exist}, \ref{green} and \ref{three}, the lemmas, Proposition~\ref{sum}, the case $T>2$ of Theorem~\ref{five} and the case $D\ge40$ of Theorem~\ref{min} are proved by hand in this paper. Theorem~\ref{explicit} rests in addition on the output of \texttt{certA.py}, Theorem~\ref{five} on the output of \texttt{certD.py}, and Theorem~\ref{min} for $4\le D\le39$ on the output of \texttt{minimal.py}. These programs use ball arithmetic with the library Arb \cite{Arb} through python-flint. So one has to trust these libraries, Python and the three programs, which have at most $150$ lines each. The program \texttt{minimal2.py} repeats the count for Theorem~\ref{three} and the proof for $4\le D\le40$ by another method, with the same library. The programs \texttt{certB.py} and \texttt{certD2.py} use other methods and other libraries, but no interval arithmetic. No part of the paper is proved in a proof assistant such as Lean.
 
-The programs are in the folder \texttt{programs} of the repository of this paper. Each of them runs in a few seconds on one core and ends with a line that begins with \texttt{RESULT}. The numbers in Section~\ref{fluct} are printed by \texttt{exact.py}. Figure~\ref{fig} and the numerical values of $r$ and $H$ come from \texttt{figure.py}.
+The programs are in the folder \texttt{programs} of the repository of this paper. Each of them runs in seconds to a few minutes on one core and prints a line that begins with \texttt{RESULT}. The numbers in Section~\ref{fluct} are printed by \texttt{exact.py}. Figure~\ref{fig} and the numerical values of $r$ and $H$ come from \texttt{figure.py}.
 
 \section*{Versions}
-Version 2.2, 24 December 2026: the abstract and the list ``What is not claimed'' now name the result of \cite{Ca} on curved spacetimes. The theorems, their numbers, the proofs and the programs are unchanged. No proof here uses \cite{Ca}.
+Version 2.3, 25 December 2026. Corrections of credit. Versions 2.0 to 2.2 named only Kaneko \cite{Ka} for the numbers of zeros of the minimal operators in $2\le D\le7$; Belenchia, Benincasa and Liberati \cite{BBL} had published them in 2014. The count of Umemoto \cite[Appendix~D.2]{U1} for $D=4$, $6$ and $8$ and the record \cite{Kh2} of 24 December 2026 were missing. Added are Theorems \ref{three} and \ref{min}, Lemma~\ref{closed}, Proposition~\ref{sum}, Section~\ref{minsec} and its programs. Theorems \ref{explicit} to \ref{five}, their proofs and all earlier numbers of theorems, lemmas and formulas are unchanged.
 
 \section*{Use of AI tools}
 Artificial intelligence was used for assistance in this work: in finding and writing the proofs, in the programs, in the literature search, in the internal checks and in the text. The author takes responsibility for the content. This is a preprint. It has not been peer reviewed.
@@ -308,10 +482,13 @@ Artificial intelligence was used for assistance in this work: in finding and wri
 \bibitem{Cle} S.~M.~Cleary, Sign structure of the Fourier transform of causal-set volume kernels, and the failure of spectral positivity for retarded volume-kernel d'Alembertians, Zenodo, 13 December 2026, doi:10.5281/zenodo.25163647.
 \bibitem{DG} F.~Dowker, L.~Glaser, Causal set d'Alembertians for various dimensions, Class.\ Quantum Grav.\ 30 (2013) 195016, arXiv:1305.2588.
 \bibitem{G} L.~Glaser, A closed form expression for the causal set d'Alembertian, Class.\ Quantum Grav.\ 31 (2014) 095007, arXiv:1311.1701.
+\bibitem{GST} A.~Gil, J.~Segura, N.~M.~Temme, On the zeros of the Scorer functions, J.\ Approx.\ Theory 120 (2003) 253--266.
 \bibitem{Arb} F.~Johansson, Arb: efficient arbitrary-precision midpoint-radius interval arithmetic, IEEE Trans.\ Comput.\ 66 (2017) 1281--1292, arXiv:1611.02831.
 \bibitem{Ka} S.~Kaneko, Renewal structure and critical dimension of causal set d'Alembertians, Zenodo, 2 October 2026, doi:10.5281/zenodo.23091783.
 \bibitem{Kh} A.~M.~Khedayr, A stable smeared causal-set d'Alembertian in four dimensions: a computer-assisted proof, Zenodo, 23 November 2026, doi:10.5281/zenodo.24459340. Version 2, 25 November 2026, doi:10.5281/zenodo.24530582, and version 3, 10 December 2026, doi:10.5281/zenodo.25056533, have the title: A stable smeared causal-set d'Alembertian in four dimensions: computer-assisted proofs, curvature coupling and fluctuations. Theorems are cited by their numbers in version 3.
-\bibitem{DLMF} NIST Digital Library of Mathematical Functions, \texttt{https://dlmf.nist.gov}, Chapter 10, Bessel functions.
+\bibitem{Kh2} A.~M.~Khedayr, Every causal-set d'Alembertian with two extra layers is unstable in six to eleven dimensions: a computer-assisted proof, and a graph-built operator that is stable in four dimensions but not in five, Zenodo, 24 December 2026, doi:10.5281/zenodo.25580591.
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions, \texttt{https://dlmf.nist.gov}, Chapters 9 and 10, Airy and Bessel functions.
+\bibitem{LW} Li Weibing, Four-dimensional causal-set d'Alembertian stability replication, programs and manuscript, version 1.0.0, 27 August 2026, \texttt{github.com/ylty0713/causet-gcb-replication}.
 \bibitem{SA} M.~Saravani, S.~Aslanbeigi, Dark matter from spacetime nonlocality, Phys.\ Rev.\ D 92 (2015) 103504, arXiv:1502.01655.
 \bibitem{S} R.~D.~Sorkin, Does locality fail at intermediate length-scales?, in: D.~Oriti (ed.), Approaches to Quantum Gravity, Cambridge University Press, 2009, pp.~26--43, arXiv:gr-qc/0703099.
 \bibitem{Su} S.~Surya, The causal set approach to quantum gravity, Living Rev.\ Relativ.\ 22 (2019) 5, arXiv:1903.11544.

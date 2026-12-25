@@ -10,7 +10,7 @@ permissions:
 jobs:
   certificates:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 45
     defaults:
       run:
         shell: bash
@@ -52,6 +52,24 @@ jobs:
       - name: Theorem 4, program D2, control that must fail
         run: |
           ./run_and_check.sh "RESULT certD2 control g2=0.125: certificate fails, as it must" python3 certD2.py --g2 0.125
+      - name: "Theorems 5 and 6, program 1 (ball arithmetic, power series), with controls"
+        run: |
+          ./run_and_check.sh "RESULT minimal D=3 zeros=0 ; unstable for every D=4..40 ; controls D=4,5 zeros=2, D=3 without certificate" python3 minimal.py
+      - name: "Theorems 5 and 6, program 2 (ball arithmetic, integration), with controls"
+        run: |
+          ./run_and_check.sh "RESULT minimal2 D=3 zeros=0 ; unstable for every D=4..40 ; controls D=4 zeros=2, D=3 without certificate" python3 minimal2.py
+      - name: "Theorem 6 for D >= 40, constants of the hand proof, control must fail"
+        run: |
+          ./run_and_check.sh "RESULT minimal_large constants hold for D>=40, also for even D>=30 and odd D>=23 ; control D=10,11 fails as it must" python3 minimal_large.py
+      - name: "Lemma 4 against the definition, numerical, control must fail"
+        run: |
+          ./run_and_check.sh "RESULT closed form and definition agree, D=2..9 ; control fails as it must" python3 closed.py
+      - name: "Lower bounds for the number of pairs, D = 4 to 12 (ball arithmetic)"
+        run: |
+          ./run_and_check.sh "RESULT pairs D=4..12: at least 1,1,2,2,4,3,5,5,6 ; control D=3 gives none" python3 pairs.py
+      - name: "Proposition 1, numerical, control must fail"
+        run: |
+          ./run_and_check.sh "RESULT sumrule numerical: both sides agree ; zeros 0,2,2,4,4,8,6,12,10,14 for D=3..12 ; control fails as it must" python3 sumrule.py
       - name: Figure and spectral density, numerical
         run: |
           ./run_and_check.sh "RESULT figure int r dm = -1 within 0.001" python3 figure.py figure.pdf
